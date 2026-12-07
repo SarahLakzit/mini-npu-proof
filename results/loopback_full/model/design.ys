@@ -1,0 +1,8 @@
+# running in loopback_full/src/
+read_verilog -formal -sv reliable_link_tx.sv reliable_link_rx.sv loopback_top.sv
+prep -top loopback_top
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

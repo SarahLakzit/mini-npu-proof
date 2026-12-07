@@ -1,0 +1,20 @@
+# Alternative engine for the same abstracted-CRC loopback proof.
+# abc bmc3 is often much faster than SMT on deep BMC once the XOR-dense
+# CRC cone is abstracted away. Kept as a separate file so the two engines
+# can race; whichever passes first is the recorded evidence.
+
+[options]
+mode bmc
+depth 40
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -formal -sv -DFORMAL_ABSTRACT_CRC reliable_link_tx.sv reliable_link_rx.sv loopback_top.sv
+prep -top loopback_top
+
+[files]
+../rtl/reliable_link_tx.sv
+../rtl/reliable_link_rx.sv
+loopback_top.sv

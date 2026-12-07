@@ -1,0 +1,22 @@
+# Loopback with the REAL CRC cone (no abstraction), shallower depth.
+# Purpose: integration evidence that the real CRC path works end-to-end
+# on the clean/drop/corrupt channel up to the first full deliveries.
+# (Deeper depths are infeasible: CRC cones are notoriously hard for
+# SAT/SMT solvers — see README. The deep proof uses loopback.sby with
+# the compositionally abstracted CRC.)
+
+[options]
+mode bmc
+depth 14
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal -sv reliable_link_tx.sv reliable_link_rx.sv loopback_top.sv
+prep -top loopback_top
+
+[files]
+../rtl/reliable_link_tx.sv
+../rtl/reliable_link_rx.sv
+loopback_top.sv

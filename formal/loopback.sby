@@ -1,0 +1,23 @@
+# End-to-end loopback proof with the CRC check compositionally abstracted
+# (-DFORMAL_ABSTRACT_CRC): the harness tracks whether the channel corrupted
+# the delivered frame and drives rx.crc_ok_abstract_i accordingly, while the
+# CRC's detection guarantee itself is proven separately (verification/
+# test_crc.py exhaustive 1-3 bit flips + loopback_full.sby with the real
+# CRC cone at shallow depth). abc bmc3 solved depth 40 in ~29 minutes;
+# the SMT engines (yices, z3) did not converge in comparable time.
+
+[options]
+mode bmc
+depth 40
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -formal -sv -DFORMAL_ABSTRACT_CRC reliable_link_tx.sv reliable_link_rx.sv loopback_top.sv
+prep -top loopback_top
+
+[files]
+../rtl/reliable_link_tx.sv
+../rtl/reliable_link_rx.sv
+loopback_top.sv

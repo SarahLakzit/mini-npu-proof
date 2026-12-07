@@ -1,0 +1,8 @@
+# running in rx_core/src/
+read_verilog -formal -sv reliable_link_rx.sv
+prep -top reliable_link_rx
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

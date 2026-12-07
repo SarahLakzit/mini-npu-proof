@@ -1,0 +1,195 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `loopback_top'. Setting top module to loopback_top.
+
+2.1. Analyzing design hierarchy..
+Top module:  \loopback_top
+Used module:     \reliable_link_rx
+Used module:     $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+
+2.2. Analyzing design hierarchy..
+Top module:  \loopback_top
+Used module:     \reliable_link_rx
+Used module:     $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+Removed 0 unused modules.
+Module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100 directly or indirectly contains formal properties -> setting "keep" attribute.
+Module loopback_top directly or indirectly contains formal properties -> setting "keep" attribute.
+Module reliable_link_rx directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1266 wires
+    15164 wire bits
+      364 public wires
+     5809 public wire bits
+       15 ports
+      177 port bits
+     1265 cells
+        8   $add
+       22   $anyinit
+      325   $anyseq
+        7   $assert
+        3   $assume
+       15   $eq
+       11   $ff
+        3   $ge
+        1   $initstate
+        1   $le
+        9   $logic_and
+        4   $logic_not
+        4   $logic_or
+        4   $lt
+        1   $mem_v2
+      538   $mux
+        1   $ne
+      160   $not
+        8   $pmux
+        1   $reduce_or
+      139   $xor
+
+=== loopback_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       92 wires
+      932 wire bits
+       46 public wires
+      543 public wire bits
+        5 ports
+       36 port bits
+       74 cells
+        4   $add
+        5   $anyinit
+       10   $anyseq
+        3   $assert
+        3   $assume
+        2   $eq
+        6   $ff
+        1   $initstate
+        6   $logic_and
+        2   $logic_not
+        1   $mem_v2
+       21   $mux
+        1   $ne
+        1   $not
+        2   $or
+        1   $reduce_bool
+        3   $shl
+        1   $sub
+        1   $xor
+        2 submodules
+        1   $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+        1   reliable_link_rx
+
+=== reliable_link_rx ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      701 wires
+     5719 wire bits
+       58 public wires
+      843 public wire bits
+       17 ports
+      241 port bits
+      707 cells
+        9   $add
+       36   $anyinit
+        1   $anyseq
+       13   $assert
+        3   $assume
+       21   $eq
+       21   $ff
+        6   $ge
+        1   $initstate
+        1   $le
+       15   $logic_and
+        8   $logic_not
+        6   $logic_or
+      244   $mux
+        1   $ne
+      160   $not
+        3   $pmux
+        2   $sub
+      156   $xor
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     2046 loopback_top
+     1265 $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+      707 reliable_link_rx
+
+        +----------Count including submodules.
+        | 
+     2059 wires
+    21815 wire bits
+      468 public wires
+     7195 public wire bits
+       37 ports
+      454 port bits
+        - memories
+        - memory bits
+        - processes
+     2046 cells
+       21   $add
+       63   $anyinit
+      336   $anyseq
+       23   $assert
+        9   $assume
+       38   $eq
+       38   $ff
+        9   $ge
+        3   $initstate
+        2   $le
+       30   $logic_and
+       14   $logic_not
+       10   $logic_or
+        4   $lt
+        2   $mem_v2
+      803   $mux
+        3   $ne
+      321   $not
+        2   $or
+       11   $pmux
+        1   $reduce_bool
+        1   $reduce_or
+        3   $shl
+        3   $sub
+      296   $xor
+        2 submodules
+        1   $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+        1   reliable_link_rx
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module reliable_link_rx.
+Creating SMT-LIBv2 representation of module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+Creating SMT-LIBv2 representation of module loopback_top.
+
+End of script. Logfile hash: de3641ac07, time: 0.14s, user: 0.14s, system: 0.01s, MEM: 24.38 MB peak
+Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+Time spent: 82% 2x write_smt2 (0 sec), 13% 2x read_rtlil (0 sec), ...

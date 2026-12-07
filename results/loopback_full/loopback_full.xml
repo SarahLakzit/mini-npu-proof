@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-07T16:21:38" hostname="Sarahs-MacBook-Pro-2.local" package="loopback_full" id="0" name="default" tests="23" errors="0" failures="0" time="19" skipped="0">
+<properties>
+<property name="os" value="Darwin"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top at loopback_top.sv:190.13-190.40" time="0" type="ASSERT" location="loopback_top.sv:190.13-190.40" id="_witness_.check_loopback_top_sv_190_assert_1498">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top at loopback_top.sv:191.13-191.51" time="0" type="ASSERT" location="loopback_top.sv:191.13-191.51" id="_witness_.check_loopback_top_sv_191_assert_1500">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top at loopback_top.sv:195.13-195.40" time="0" type="ASSERT" location="loopback_top.sv:195.13-195.40" id="_witness_.check_loopback_top_sv_195_assert_1503">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_tx at reliable_link_tx.sv:215.13-215.88" time="0" type="ASSERT" location="reliable_link_tx.sv:215.13-215.88" id="_witness_.check_reliable_link_tx_sv_215_assert_2226">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_tx at reliable_link_tx.sv:216.13-216.64" time="0" type="ASSERT" location="reliable_link_tx.sv:216.13-216.64" id="_witness_.check_reliable_link_tx_sv_216_assert_2227">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_tx at reliable_link_tx.sv:220.9-220.47" time="0" type="ASSERT" location="reliable_link_tx.sv:220.9-220.47" id="_witness_.check_reliable_link_tx_sv_220_assert_2230">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_tx at reliable_link_tx.sv:225.13-225.37" time="0" type="ASSERT" location="reliable_link_tx.sv:225.13-225.37" id="_witness_.check_reliable_link_tx_sv_225_assert_2232">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_tx at reliable_link_tx.sv:230.9-231.62" time="0" type="ASSERT" location="reliable_link_tx.sv:230.9-231.62" id="_witness_.check_reliable_link_tx_sv_230_assert_2234">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_tx at reliable_link_tx.sv:232.9-233.60" time="0" type="ASSERT" location="reliable_link_tx.sv:232.9-233.60" id="_witness_.check_reliable_link_tx_sv_232_assert_2238">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_tx at reliable_link_tx.sv:234.9-235.61" time="0" type="ASSERT" location="reliable_link_tx.sv:234.9-235.61" id="_witness_.check_reliable_link_tx_sv_234_assert_2242">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:230.13-230.40" time="0" type="ASSERT" location="reliable_link_rx.sv:230.13-230.40" id="_witness_.check_reliable_link_rx_sv_230_assert_859">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:235.13-235.58" time="0" type="ASSERT" location="reliable_link_rx.sv:235.13-235.58" id="_witness_.check_reliable_link_rx_sv_235_assert_861">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:240.13-240.40" time="0" type="ASSERT" location="reliable_link_rx.sv:240.13-240.40" id="_witness_.check_reliable_link_rx_sv_240_assert_865">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:245.13-245.40" time="0" type="ASSERT" location="reliable_link_rx.sv:245.13-245.40" id="_witness_.check_reliable_link_rx_sv_245_assert_867">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:251.13-251.79" time="0" type="ASSERT" location="reliable_link_rx.sv:251.13-251.79" id="_witness_.check_reliable_link_rx_sv_251_assert_871">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:256.13-256.39" time="0" type="ASSERT" location="reliable_link_rx.sv:256.13-256.39" id="_witness_.check_reliable_link_rx_sv_256_assert_873">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:262.13-262.74" time="0" type="ASSERT" location="reliable_link_rx.sv:262.13-262.74" id="_witness_.check_reliable_link_rx_sv_262_assert_875">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:263.13-263.79" time="0" type="ASSERT" location="reliable_link_rx.sv:263.13-263.79" id="_witness_.check_reliable_link_rx_sv_263_assert_878">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:268.9-269.62" time="0" type="ASSERT" location="reliable_link_rx.sv:268.9-269.62" id="_witness_.check_reliable_link_rx_sv_268_assert_879">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:270.9-271.67" time="0" type="ASSERT" location="reliable_link_rx.sv:270.9-271.67" id="_witness_.check_reliable_link_rx_sv_270_assert_883">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:272.9-273.56" time="0" type="ASSERT" location="reliable_link_rx.sv:272.9-273.56" id="_witness_.check_reliable_link_rx_sv_272_assert_887">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:274.9-275.61" time="0" type="ASSERT" location="reliable_link_rx.sv:274.9-275.61" id="_witness_.check_reliable_link_rx_sv_274_assert_891">
+</testcase>
+<testcase classname="default" name="Property ASSERT in loopback_top/u_rx at reliable_link_rx.sv:276.9-277.61" time="0" type="ASSERT" location="reliable_link_rx.sv:276.9-277.61" id="_witness_.check_reliable_link_rx_sv_276_assert_895">
+</testcase>
+<system-out>SBY 16:21:19 [loopback_full] Removing directory '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/loopback_full'.
+SBY 16:21:19 [loopback_full] Copy '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/../rtl/reliable_link_tx.sv' to '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/loopback_full/src/reliable_link_tx.sv'.
+SBY 16:21:19 [loopback_full] Copy '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/../rtl/reliable_link_rx.sv' to '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/loopback_full/src/reliable_link_rx.sv'.
+SBY 16:21:19 [loopback_full] Copy '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/loopback_top.sv' to '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/loopback_full/src/loopback_top.sv'.
+SBY 16:21:19 [loopback_full] engine_0: smtbmc yices
+SBY 16:21:19 [loopback_full] base: starting process &quot;cd loopback_full/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 16:21:19 [loopback_full] base: Warning: Replacing memory \payload_word with list of registers. See reliable_link_tx.sv:100
+SBY 16:21:19 [loopback_full] base: Warning: Replacing memory \payload with list of registers. See reliable_link_rx.sv:141
+SBY 16:21:20 [loopback_full] base: finished (returncode=0)
+SBY 16:21:20 [loopback_full] prep: starting process &quot;cd loopback_full/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 16:21:21 [loopback_full] prep: finished (returncode=0)
+SBY 16:21:21 [loopback_full] smt2: starting process &quot;cd loopback_full/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 16:21:21 [loopback_full] smt2: finished (returncode=0)
+SBY 16:21:21 [loopback_full] engine_0: starting process &quot;cd loopback_full; yosys-smtbmc -s yices --presat --unroll --noprogress -t 14  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 16:21:21 [loopback_full] engine_0: ##   0:00:00  Solver: yices
+SBY 16:21:21 [loopback_full] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 16:21:21 [loopback_full] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 16:21:21 [loopback_full] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 16:21:21 [loopback_full] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 16:21:21 [loopback_full] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 16:21:21 [loopback_full] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 16:21:21 [loopback_full] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 16:21:21 [loopback_full] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 16:21:22 [loopback_full] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 16:21:22 [loopback_full] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 16:21:22 [loopback_full] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 16:21:22 [loopback_full] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 16:21:22 [loopback_full] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 16:21:22 [loopback_full] engine_0: ##   0:00:01  Checking assertions in step 6..
+SBY 16:21:22 [loopback_full] engine_0: ##   0:00:01  Checking assumptions in step 7..
+SBY 16:21:23 [loopback_full] engine_0: ##   0:00:01  Checking assertions in step 7..
+SBY 16:21:23 [loopback_full] engine_0: ##   0:00:01  Checking assumptions in step 8..
+SBY 16:21:23 [loopback_full] engine_0: ##   0:00:01  Checking assertions in step 8..
+SBY 16:21:23 [loopback_full] engine_0: ##   0:00:02  Checking assumptions in step 9..
+SBY 16:21:23 [loopback_full] engine_0: ##   0:00:02  Checking assertions in step 9..
+SBY 16:21:23 [loopback_full] engine_0: ##   0:00:02  Checking assumptions in step 10..
+SBY 16:21:24 [loopback_full] engine_0: ##   0:00:02  Checking assertions in step 10..
+SBY 16:21:24 [loopback_full] engine_0: ##   0:00:02  Checking assumptions in step 11..
+SBY 16:21:24 [loopback_full] engine_0: ##   0:00:02  Checking assertions in step 11..
+SBY 16:21:24 [loopback_full] engine_0: ##   0:00:02  Checking assumptions in step 12..
+SBY 16:21:24 [loopback_full] engine_0: ##   0:00:03  Checking assertions in step 12..
+SBY 16:21:27 [loopback_full] engine_0: ##   0:00:05  Checking assumptions in step 13..
+SBY 16:21:36 [loopback_full] engine_0: ##   0:00:14  Checking assertions in step 13..
+SBY 16:21:38 [loopback_full] engine_0: ##   0:00:16  Status: passed
+SBY 16:21:38 [loopback_full] engine_0: finished (returncode=0)
+SBY 16:21:38 [loopback_full] engine_0: Status returned by engine: pass
+SBY 16:21:38 [loopback_full] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:19 (19)
+SBY 16:21:38 [loopback_full] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:19 (19)
+SBY 16:21:38 [loopback_full] summary: engine_0 (smtbmc yices) returned pass
+SBY 16:21:38 [loopback_full] summary: engine_0 did not produce any traces
+SBY 16:21:38 [loopback_full] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

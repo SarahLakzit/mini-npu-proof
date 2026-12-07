@@ -1,0 +1,10 @@
+.venv/
+build/
+__pycache__/
+*.py[cod]
+.DS_Store
+# SymbiYosys workdirs (recreated by `make prove`; recorded copies live in results/)
+formal/rx_core/
+formal/tx_core/
+formal/loopback/
+formal/loopback_full/

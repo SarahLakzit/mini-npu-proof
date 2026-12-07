@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-07T15:39:47" hostname="Sarahs-MacBook-Pro-2.local" package="tx_core" id="0" name="default" tests="1" errors="0" failures="0" time="4" skipped="0">
+<properties>
+<property name="os" value="Darwin"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="default" time="4">
+</testcase>
+<system-out>SBY 15:39:42 [tx_core] Removing directory '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/tx_core'.
+SBY 15:39:42 [tx_core] Copy '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/../rtl/reliable_link_tx.sv' to '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/tx_core/src/reliable_link_tx.sv'.
+SBY 15:39:42 [tx_core] engine_0: abc bmc3
+SBY 15:39:42 [tx_core] base: starting process &quot;cd tx_core/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 15:39:42 [tx_core] base: Warning: Replacing memory \payload_word with list of registers. See reliable_link_tx.sv:100
+SBY 15:39:43 [tx_core] base: finished (returncode=0)
+SBY 15:39:43 [tx_core] prep: starting process &quot;cd tx_core/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 15:39:43 [tx_core] prep: finished (returncode=0)
+SBY 15:39:43 [tx_core] aig: starting process &quot;cd tx_core/model; yosys -ql design_aiger.log design_aiger.ys&quot;
+SBY 15:39:44 [tx_core] aig: finished (returncode=0)
+SBY 15:39:44 [tx_core] engine_0: starting process &quot;cd tx_core; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 40 -v; write_cex -a engine_0/trace.aiw'&quot;
+SBY 15:39:44 [tx_core] engine_0: ======== ABC command line &quot;read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 40 -v; write_cex -a engine_0/trace.aiw&quot;
+SBY 15:39:44 [tx_core] engine_0: Warning: The last 3 outputs are interpreted as constraints.
+SBY 15:39:44 [tx_core] engine_0: Running &quot;bmc3&quot;. PI/PO/Reg = 374/7/341. And =   3467. Lev =    21. ObjNums =  2123.
+SBY 15:39:44 [tx_core] engine_0: Params: FramesMax = 40. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 15:39:44 [tx_core] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.05 sec
+SBY 15:39:44 [tx_core] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.05 sec
+SBY 15:39:44 [tx_core] engine_0: 2 + : Var =    1192. Cla =     3511. Conf =      0. Learn =      0.    0 MB   4 MB     0.05 sec
+SBY 15:39:44 [tx_core] engine_0: 3 + : Var =    2285. Cla =     7119. Conf =      0. Learn =      0.    0 MB   4 MB     0.05 sec
+SBY 15:39:44 [tx_core] engine_0: 4 + : Var =    3378. Cla =    10727. Conf =      3. Learn =      2.    0 MB   4 MB     0.05 sec
+SBY 15:39:44 [tx_core] engine_0: 5 + : Var =    4471. Cla =    14335. Conf =      7. Learn =      5.    0 MB   4 MB     0.05 sec
+SBY 15:39:44 [tx_core] engine_0: 6 + : Var =    5564. Cla =    17943. Conf =     25. Learn =     19.    0 MB   4 MB     0.06 sec
+SBY 15:39:44 [tx_core] engine_0: 7 + : Var =    6657. Cla =    21551. Conf =     47. Learn =     35.    0 MB   5 MB     0.06 sec
+SBY 15:39:44 [tx_core] engine_0: 8 + : Var =    7750. Cla =    25159. Conf =    109. Learn =     91.    0 MB   5 MB     0.07 sec
+SBY 15:39:44 [tx_core] engine_0: 9 + : Var =    8843. Cla =    28767. Conf =    190. Learn =    166.    0 MB   5 MB     0.08 sec
+SBY 15:39:44 [tx_core] engine_0: 10 + : Var =    9936. Cla =    32375. Conf =    426. Learn =    396.    0 MB   5 MB     0.10 sec
+SBY 15:39:44 [tx_core] engine_0: 11 + : Var =   11029. Cla =    35983. Conf =   1161. Learn =   1125.    0 MB   5 MB     0.12 sec
+SBY 15:39:44 [tx_core] engine_0: 12 + : Var =   12122. Cla =    39591. Conf =   2053. Learn =   2011.    0 MB   6 MB     0.14 sec
+SBY 15:39:44 [tx_core] engine_0: 13 + : Var =   13215. Cla =    43199. Conf =   2977. Learn =   2929.    0 MB   6 MB     0.16 sec
+SBY 15:39:44 [tx_core] engine_0: 14 + : Var =   14308. Cla =    46807. Conf =   3980. Learn =   3926.    0 MB   6 MB     0.18 sec
+SBY 15:39:44 [tx_core] engine_0: 15 + : Var =   15401. Cla =    50415. Conf =   4937. Learn =   4877.    0 MB   6 MB     0.21 sec
+SBY 15:39:44 [tx_core] engine_0: 16 + : Var =   16494. Cla =    54023. Conf =   5870. Learn =   5804.    0 MB   6 MB     0.26 sec
+SBY 15:39:44 [tx_core] engine_0: 17 + : Var =   17587. Cla =    57631. Conf =   6711. Learn =   6639.    0 MB   6 MB     0.32 sec
+SBY 15:39:44 [tx_core] engine_0: 18 + : Var =   18680. Cla =    61239. Conf =   7793. Learn =   7715.    0 MB   6 MB     0.36 sec
+SBY 15:39:44 [tx_core] engine_0: 19 + : Var =   19773. Cla =    64847. Conf =   8693. Learn =   8609.    0 MB   6 MB     0.43 sec
+SBY 15:39:45 [tx_core] engine_0: 20 + : Var =   20866. Cla =    68455. Conf =   9612. Learn =   9522.    0 MB   6 MB     0.50 sec
+SBY 15:39:45 [tx_core] engine_0: 21 + : Var =   21959. Cla =    72063. Conf =  10425. Learn =   8500.    0 MB   7 MB     0.57 sec
+SBY 15:39:45 [tx_core] engine_0: 22 + : Var =   23052. Cla =    75671. Conf =  11459. Learn =   9528.    0 MB   7 MB     0.60 sec
+SBY 15:39:45 [tx_core] engine_0: 23 + : Var =   24145. Cla =    79279. Conf =  12410. Learn =  10473.    0 MB   8 MB     0.67 sec
+SBY 15:39:45 [tx_core] engine_0: 24 + : Var =   25238. Cla =    82887. Conf =  13517. Learn =  11574.    0 MB   8 MB     0.79 sec
+SBY 15:39:45 [tx_core] engine_0: 25 + : Var =   26331. Cla =    86495. Conf =  14603. Learn =  10472.    0 MB   8 MB     0.84 sec
+SBY 15:39:45 [tx_core] engine_0: 26 + : Var =   27424. Cla =    90103. Conf =  15824. Learn =  11687.    0 MB   8 MB     1.00 sec
+SBY 15:39:45 [tx_core] engine_0: 27 + : Var =   28517. Cla =    93711. Conf =  16984. Learn =  12841.    0 MB   8 MB     1.14 sec
+SBY 15:39:45 [tx_core] engine_0: 28 + : Var =   29610. Cla =    97319. Conf =  18296. Learn =  11109.    0 MB   8 MB     1.22 sec
+SBY 15:39:46 [tx_core] engine_0: 29 + : Var =   30703. Cla =   100927. Conf =  19968. Learn =  12775.    0 MB   8 MB     1.49 sec
+SBY 15:39:46 [tx_core] engine_0: 30 + : Var =   31796. Cla =   104535. Conf =  21512. Learn =  14313.    0 MB   9 MB     1.72 sec
+SBY 15:39:46 [tx_core] engine_0: 31 + : Var =   32889. Cla =   108143. Conf =  22783. Learn =  15578.    0 MB   9 MB     1.78 sec
+SBY 15:39:46 [tx_core] engine_0: 32 + : Var =   33982. Cla =   111751. Conf =  23986. Learn =  12670.    0 MB   8 MB     1.85 sec
+SBY 15:39:46 [tx_core] engine_0: 33 + : Var =   35075. Cla =   115359. Conf =  25111. Learn =  13789.    0 MB   8 MB     1.89 sec
+SBY 15:39:46 [tx_core] engine_0: 34 + : Var =   36168. Cla =   118967. Conf =  26374. Learn =  15046.    0 MB  10 MB     1.97 sec
+SBY 15:39:46 [tx_core] engine_0: 35 + : Var =   37261. Cla =   122575. Conf =  27779. Learn =  16445.    0 MB  11 MB     2.15 sec
+SBY 15:39:46 [tx_core] engine_0: 36 + : Var =   38354. Cla =   126183. Conf =  28828. Learn =  17488.    0 MB  11 MB     2.18 sec
+SBY 15:39:46 [tx_core] engine_0: 37 + : Var =   39447. Cla =   129791. Conf =  30235. Learn =  15723.    0 MB  10 MB     2.28 sec
+SBY 15:39:47 [tx_core] engine_0: 38 + : Var =   40540. Cla =   133399. Conf =  32175. Learn =  17657.    0 MB  11 MB     2.54 sec
+SBY 15:39:47 [tx_core] engine_0: 39 + : Var =   41633. Cla =   137007. Conf =  33975. Learn =  19451.    0 MB  11 MB     2.78 sec
+SBY 15:39:47 [tx_core] engine_0: Runtime:  CNF = 0.1 sec (2.0 %)  UNSAT = 2.7 sec (95.9 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 15:39:47 [tx_core] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 5  Vars = 41633  Used = 36705 (88.16 %)
+SBY 15:39:47 [tx_core] engine_0: Buffs = 11133. Dups = 0.   Hash hits = 684.  Hash misses = 28521.  UniProps = 0.
+SBY 15:39:47 [tx_core] engine_0: No output asserted in 40 frames. Resource limit reached (conf limit 0). Time =     2.78 sec
+SBY 15:39:47 [tx_core] engine_0: Counter-example is not available.
+SBY 15:39:47 [tx_core] engine_0: finished (returncode=0)
+SBY 15:39:47 [tx_core] engine_0: Status returned by engine: PASS
+SBY 15:39:47 [tx_core] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY 15:39:47 [tx_core] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY 15:39:47 [tx_core] summary: engine_0 (abc bmc3) returned PASS
+SBY 15:39:47 [tx_core] summary: engine_0 did not produce any traces
+SBY 15:39:47 [tx_core] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

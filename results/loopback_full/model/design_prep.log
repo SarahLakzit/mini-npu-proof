@@ -1,0 +1,104 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+
+-- Executing script file `design_prep.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design.il
+
+2. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+Found 0 SCCs in module loopback_top.
+Found 0 SCCs in module reliable_link_rx.
+Found 0 SCCs.
+
+3. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+4. Executing MEMORY_NORDFF pass (extracting $dff cells from memories).
+
+5. Executing ASYNC2SYNC pass.
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \loopback_top..
+Finding unused cells or wires in module \reliable_link_rx..
+Removed 90 unused cells and 90 unused wires.
+<suppressed ~93 debug messages>
+
+7. Executing FORMALFF pass.
+
+8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \loopback_top..
+Finding unused cells or wires in module \reliable_link_rx..
+Removed 3 unused cells and 3 unused wires.
+<suppressed ~6 debug messages>
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100...
+Checking module loopback_top...
+Checking module reliable_link_rx...
+Found and reported 0 problems.
+
+10. Executing SETUNDEF pass (replace undef values with defined constants).
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+<suppressed ~1 debug messages>
+Optimizing module loopback_top.
+<suppressed ~1 debug messages>
+Optimizing module reliable_link_rx.
+<suppressed ~1 debug messages>
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Computing hashes of 1267 cells of `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Computing hashes of 1263 cells of `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `\loopback_top'.
+Computing hashes of 75 cells of `\loopback_top'.
+Finding duplicate cells in `\loopback_top'.
+Computing hashes of 74 cells of `\loopback_top'.
+Finding duplicate cells in `\loopback_top'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\reliable_link_rx'.
+Computing hashes of 737 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+Computing hashes of 731 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+<suppressed ~18 debug messages>
+Removed a total of 11 cells.
+
+11.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \loopback_top..
+Finding unused cells or wires in module \reliable_link_rx..
+Removed 26 unused cells and 66 unused wires.
+<suppressed ~55 debug messages>
+
+11.5. Finished fast OPT passes.
+
+12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \loopback_top..
+Finding unused cells or wires in module \reliable_link_rx..
+Removed 0 unused cells and 361 unused wires.
+<suppressed ~3 debug messages>
+
+13. Executing RTLIL backend.
+Output filename: ../model/design_prep.il
+
+End of script. Logfile hash: edadcf791f, time: 0.32s, user: 0.32s, system: 0.02s, MEM: 35.42 MB peak
+Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+Time spent: 41% 4x opt_clean (0 sec), 16% 2x write_rtlil (0 sec), ...

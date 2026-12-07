@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-07T14:40:51" hostname="Sarahs-MacBook-Pro-2.local" package="rx_core" id="0" name="default" tests="13" errors="0" failures="0" time="209" skipped="0">
+<properties>
+<property name="os" value="Darwin"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:216.13-216.40" time="0" type="ASSERT" location="reliable_link_rx.sv:216.13-216.40" id="_witness_.check_reliable_link_rx_sv_216_assert_101">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:221.13-221.58" time="0" type="ASSERT" location="reliable_link_rx.sv:221.13-221.58" id="_witness_.check_reliable_link_rx_sv_221_assert_103">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:226.13-226.40" time="0" type="ASSERT" location="reliable_link_rx.sv:226.13-226.40" id="_witness_.check_reliable_link_rx_sv_226_assert_107">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:231.13-231.40" time="0" type="ASSERT" location="reliable_link_rx.sv:231.13-231.40" id="_witness_.check_reliable_link_rx_sv_231_assert_109">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:237.13-237.79" time="0" type="ASSERT" location="reliable_link_rx.sv:237.13-237.79" id="_witness_.check_reliable_link_rx_sv_237_assert_113">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:242.13-242.39" time="0" type="ASSERT" location="reliable_link_rx.sv:242.13-242.39" id="_witness_.check_reliable_link_rx_sv_242_assert_115">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:248.13-248.74" time="0" type="ASSERT" location="reliable_link_rx.sv:248.13-248.74" id="_witness_.check_reliable_link_rx_sv_248_assert_117">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:249.13-249.79" time="0" type="ASSERT" location="reliable_link_rx.sv:249.13-249.79" id="_witness_.check_reliable_link_rx_sv_249_assert_120">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:254.9-255.62" time="0" type="ASSERT" location="reliable_link_rx.sv:254.9-255.62" id="_witness_.check_reliable_link_rx_sv_254_assert_121">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:256.9-257.67" time="0" type="ASSERT" location="reliable_link_rx.sv:256.9-257.67" id="_witness_.check_reliable_link_rx_sv_256_assert_125">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:258.9-259.56" time="0" type="ASSERT" location="reliable_link_rx.sv:258.9-259.56" id="_witness_.check_reliable_link_rx_sv_258_assert_129">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:260.9-261.61" time="0" type="ASSERT" location="reliable_link_rx.sv:260.9-261.61" id="_witness_.check_reliable_link_rx_sv_260_assert_133">
+</testcase>
+<testcase classname="default" name="Property ASSERT in reliable_link_rx at reliable_link_rx.sv:262.9-263.61" time="0" type="ASSERT" location="reliable_link_rx.sv:262.9-263.61" id="_witness_.check_reliable_link_rx_sv_262_assert_137">
+</testcase>
+<system-out>SBY 14:38:50 [rx_core] Removing directory '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/rx_core'.
+SBY 14:38:50 [rx_core] Copy '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/../rtl/reliable_link_rx.sv' to '/Users/sarah/Documents/kimi/tasks/2026-11-30/17-11-04-8e78c88c/mini-npu-proof/formal/rx_core/src/reliable_link_rx.sv'.
+SBY 14:38:50 [rx_core] engine_0: smtbmc z3
+SBY 14:38:50 [rx_core] base: starting process &quot;cd rx_core/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 14:38:50 [rx_core] base: Warning: Replacing memory \payload with list of registers. See reliable_link_rx.sv:127
+SBY 14:38:50 [rx_core] base: finished (returncode=0)
+SBY 14:38:50 [rx_core] prep: starting process &quot;cd rx_core/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 14:38:50 [rx_core] prep: finished (returncode=0)
+SBY 14:38:50 [rx_core] smt2: starting process &quot;cd rx_core/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 14:38:50 [rx_core] smt2: finished (returncode=0)
+SBY 14:38:50 [rx_core] engine_0.basecase: starting process &quot;cd rx_core; yosys-smtbmc -s z3 --presat --noprogress -t 30  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 14:38:50 [rx_core] engine_0.induction: starting process &quot;cd rx_core; yosys-smtbmc -s z3 --presat -i --noprogress -t 30  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY 14:38:51 [rx_core] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 14:38:51 [rx_core] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 14:38:51 [rx_core] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:38:51 [rx_core] engine_0.induction: ##   0:00:00  Trying induction in step 30..
+SBY 14:38:51 [rx_core] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 14:38:51 [rx_core] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 14:38:51 [rx_core] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 14:38:51 [rx_core] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 14:38:51 [rx_core] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 14:38:51 [rx_core] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 14:38:51 [rx_core] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 14:38:51 [rx_core] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 14:38:51 [rx_core] engine_0.induction: ##   0:00:00  Trying induction in step 29..
+SBY 14:38:51 [rx_core] engine_0.induction: ##   0:00:00  Trying induction in step 28..
+SBY 14:38:52 [rx_core] engine_0.basecase: ##   0:00:01  Checking assertions in step 4..
+SBY 14:38:52 [rx_core] engine_0.basecase: ##   0:00:01  Checking assumptions in step 5..
+SBY 14:38:52 [rx_core] engine_0.basecase: ##   0:00:01  Checking assertions in step 5..
+SBY 14:38:52 [rx_core] engine_0.basecase: ##   0:00:01  Checking assumptions in step 6..
+SBY 14:38:52 [rx_core] engine_0.basecase: ##   0:00:01  Checking assertions in step 6..
+SBY 14:38:52 [rx_core] engine_0.basecase: ##   0:00:01  Checking assumptions in step 7..
+SBY 14:38:52 [rx_core] engine_0.basecase: ##   0:00:01  Checking assertions in step 7..
+SBY 14:38:52 [rx_core] engine_0.basecase: ##   0:00:01  Checking assumptions in step 8..
+SBY 14:38:53 [rx_core] engine_0.basecase: ##   0:00:02  Checking assertions in step 8..
+SBY 14:38:53 [rx_core] engine_0.basecase: ##   0:00:02  Checking assumptions in step 9..
+SBY 14:38:53 [rx_core] engine_0.basecase: ##   0:00:02  Checking assertions in step 9..
+SBY 14:38:54 [rx_core] engine_0.basecase: ##   0:00:03  Checking assumptions in step 10..
+SBY 14:38:54 [rx_core] engine_0.basecase: ##   0:00:03  Checking assertions in step 10..
+SBY 14:38:55 [rx_core] engine_0.basecase: ##   0:00:03  Checking assumptions in step 11..
+SBY 14:38:56 [rx_core] engine_0.basecase: ##   0:00:05  Checking assertions in step 11..
+SBY 14:38:57 [rx_core] engine_0.basecase: ##   0:00:06  Checking assumptions in step 12..
+SBY 14:38:58 [rx_core] engine_0.basecase: ##   0:00:07  Checking assertions in step 12..
+SBY 14:38:59 [rx_core] engine_0.basecase: ##   0:00:08  Checking assumptions in step 13..
+SBY 14:39:01 [rx_core] engine_0.basecase: ##   0:00:10  Checking assertions in step 13..
+SBY 14:39:01 [rx_core] engine_0.basecase: ##   0:00:10  Checking assumptions in step 14..
+SBY 14:39:02 [rx_core] engine_0.basecase: ##   0:00:11  Checking assertions in step 14..
+SBY 14:39:03 [rx_core] engine_0.basecase: ##   0:00:12  Checking assumptions in step 15..
+SBY 14:39:07 [rx_core] engine_0.basecase: ##   0:00:16  Checking assertions in step 15..
+SBY 14:39:09 [rx_core] engine_0.basecase: ##   0:00:18  Checking assumptions in step 16..
+SBY 14:39:10 [rx_core] engine_0.basecase: ##   0:00:19  Checking assertions in step 16..
+SBY 14:39:13 [rx_core] engine_0.basecase: ##   0:00:22  Checking assumptions in step 17..
+SBY 14:39:15 [rx_core] engine_0.basecase: ##   0:00:24  Checking assertions in step 17..
+SBY 14:39:16 [rx_core] engine_0.basecase: ##   0:00:25  Checking assumptions in step 18..
+SBY 14:39:19 [rx_core] engine_0.basecase: ##   0:00:28  Checking assertions in step 18..
+SBY 14:39:19 [rx_core] engine_0.basecase: ##   0:00:28  Checking assumptions in step 19..
+SBY 14:39:27 [rx_core] engine_0.basecase: ##   0:00:36  Checking assertions in step 19..
+SBY 14:39:30 [rx_core] engine_0.basecase: ##   0:00:39  Checking assumptions in step 20..
+SBY 14:39:32 [rx_core] engine_0.basecase: ##   0:00:41  Checking assertions in step 20..
+SBY 14:39:32 [rx_core] engine_0.basecase: ##   0:00:41  Checking assumptions in step 21..
+SBY 14:39:35 [rx_core] engine_0.basecase: ##   0:00:44  Checking assertions in step 21..
+SBY 14:39:36 [rx_core] engine_0.basecase: ##   0:00:45  Checking assumptions in step 22..
+SBY 14:39:49 [rx_core] engine_0.basecase: ##   0:00:58  Checking assertions in step 22..
+SBY 14:39:49 [rx_core] engine_0.basecase: ##   0:00:58  Checking assumptions in step 23..
+SBY 14:39:51 [rx_core] engine_0.basecase: ##   0:01:00  Checking assertions in step 23..
+SBY 14:39:51 [rx_core] engine_0.induction: ##   0:01:00  waiting for solver (1 minute)
+SBY 14:39:54 [rx_core] engine_0.basecase: ##   0:01:03  Checking assumptions in step 24..
+SBY 14:39:59 [rx_core] engine_0.basecase: ##   0:01:08  Checking assertions in step 24..
+SBY 14:39:59 [rx_core] engine_0.basecase: ##   0:01:08  Checking assumptions in step 25..
+SBY 14:40:04 [rx_core] engine_0.basecase: ##   0:01:13  Checking assertions in step 25..
+SBY 14:40:07 [rx_core] engine_0.basecase: ##   0:01:16  Checking assumptions in step 26..
+SBY 14:40:07 [rx_core] engine_0.induction: ##   0:01:16  Trying induction in step 27..
+SBY 14:40:14 [rx_core] engine_0.basecase: ##   0:01:23  Checking assertions in step 26..
+SBY 14:40:14 [rx_core] engine_0.basecase: ##   0:01:23  Checking assumptions in step 27..
+SBY 14:40:20 [rx_core] engine_0.induction: ##   0:01:29  Temporal induction successful.
+SBY 14:40:20 [rx_core] engine_0.induction: ##   0:01:29  Status: passed
+SBY 14:40:20 [rx_core] engine_0.induction: finished (returncode=0)
+SBY 14:40:20 [rx_core] engine_0.induction: Status returned by engine for induction: pass
+SBY 14:40:27 [rx_core] engine_0.basecase: ##   0:01:36  Checking assertions in step 27..
+SBY 14:40:27 [rx_core] engine_0.basecase: ##   0:01:36  Checking assumptions in step 28..
+SBY 14:40:40 [rx_core] engine_0.basecase: ##   0:01:49  Checking assertions in step 28..
+SBY 14:40:45 [rx_core] engine_0.basecase: ##   0:01:54  Checking assumptions in step 29..
+SBY 14:40:50 [rx_core] engine_0.basecase: ##   0:01:59  Checking assertions in step 29..
+SBY 14:40:51 [rx_core] engine_0.basecase: ##   0:02:00  Status: passed
+SBY 14:40:51 [rx_core] engine_0.basecase: finished (returncode=0)
+SBY 14:40:51 [rx_core] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 14:40:51 [rx_core] summary: Elapsed clock time [H:MM:SS (secs)]: 0:02:00 (120)
+SBY 14:40:51 [rx_core] summary: Elapsed process time [H:MM:SS (secs)]: 0:03:29 (209)
+SBY 14:40:51 [rx_core] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 14:40:51 [rx_core] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 14:40:51 [rx_core] summary: engine_0 did not produce any traces
+SBY 14:40:51 [rx_core] summary: successful proof by k-induction.
+SBY 14:40:51 [rx_core] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

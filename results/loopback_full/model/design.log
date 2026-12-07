@@ -1,0 +1,1731 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing Verilog-2005 frontend: reliable_link_tx.sv
+Parsing formal SystemVerilog input from `reliable_link_tx.sv' to AST representation.
+Generating RTLIL representation for module `\reliable_link_tx'.
+Warning: Replacing memory \payload_word with list of registers. See reliable_link_tx.sv:100
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: reliable_link_rx.sv
+Parsing formal SystemVerilog input from `reliable_link_rx.sv' to AST representation.
+Generating RTLIL representation for module `\reliable_link_rx'.
+Warning: Replacing memory \payload with list of registers. See reliable_link_rx.sv:141
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: loopback_top.sv
+Parsing formal SystemVerilog input from `loopback_top.sv' to AST representation.
+Generating RTLIL representation for module `\loopback_top'.
+Successfully finished Verilog frontend.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \loopback_top
+Used module:     \reliable_link_rx
+Used module:     \reliable_link_tx
+Parameter \TIMEOUT_CYCLES = 4
+
+4.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\reliable_link_tx'.
+Parameter \TIMEOUT_CYCLES = 4
+Generating RTLIL representation for module `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Warning: Replacing memory \payload_word with list of registers. See reliable_link_tx.sv:100
+
+4.1.3. Analyzing design hierarchy..
+Top module:  \loopback_top
+Used module:     \reliable_link_rx
+Used module:     $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+
+4.1.4. Analyzing design hierarchy..
+Top module:  \loopback_top
+Used module:     \reliable_link_rx
+Used module:     $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+Removing unused module `\reliable_link_tx'.
+Removed 1 unused modules.
+Module loopback_top directly or indirectly contains formal properties -> setting "keep" attribute.
+Module reliable_link_rx directly or indirectly contains formal properties -> setting "keep" attribute.
+Module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100 directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $loopback_top.sv:159$proc$1476 in module loopback_top.
+Marked 2 switch rules as full_case in process $loopback_top.sv:102$proc$1465 in module loopback_top.
+Marked 1 switch rules as full_case in process $loopback_top.sv:79$proc$1451 in module loopback_top.
+Marked 1 switch rules as full_case in process $loopback_top.sv:63$proc$1446 in module loopback_top.
+Marked 160 switch rules as full_case in process $reliable_link_rx.sv:112$proc$916 in module reliable_link_rx.
+Removed 1 dead cases from process $reliable_link_rx.sv:126$proc$811 in module reliable_link_rx.
+Marked 8 switch rules as full_case in process $reliable_link_rx.sv:126$proc$811 in module reliable_link_rx.
+Removed 1 dead cases from process $reliable_link_rx.sv:117$proc$801 in module reliable_link_rx.
+Marked 1 switch rules as full_case in process $reliable_link_rx.sv:117$proc$801 in module reliable_link_rx.
+Removed 1 dead cases from process $reliable_link_tx.sv:120$proc$1551 in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+Marked 166 switch rules as full_case in process $reliable_link_tx.sv:120$proc$1551 in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+Removed a total of 3 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 152 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\loopback_top.$loopback_top.sv:179$proc$1505'.
+  Set init value: \f_past_valid = 1'0
+Found init rule in `\reliable_link_rx.$reliable_link_rx.sv:220$proc$1435'.
+  Set init value: \f_past_valid = 1'0
+Found init rule in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:205$proc$2257'.
+  Set init value: \f_past_valid = 1'0
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~369 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\loopback_top.$loopback_top.sv:182$proc$1506'.
+Creating decoders for process `\loopback_top.$loopback_top.sv:179$proc$1505'.
+Creating decoders for process `\loopback_top.$loopback_top.sv:185$proc$1496'.
+     1/3: $loopback_top.sv:195$assert$1503_EN
+     2/3: $loopback_top.sv:191$assert$1500_EN
+     3/3: $loopback_top.sv:190$assert$1498_EN
+Creating decoders for process `\loopback_top.$loopback_top.sv:183$proc$1492'.
+     1/1: $loopback_top.sv:183$assume$1494_EN
+Creating decoders for process `\loopback_top.$loopback_top.sv:180$proc$1491'.
+Creating decoders for process `\loopback_top.$loopback_top.sv:159$proc$1476'.
+     1/9: $2$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1486
+     2/9: $2$memwr$\shadow$loopback_top.sv:166$1439_DATA[31:0]$1485
+     3/9: $2$memwr$\shadow$loopback_top.sv:166$1439_ADDR[2:0]$1484
+     4/9: $0\fifo_count[3:0]
+     5/9: $1$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1483
+     6/9: $1$memwr$\shadow$loopback_top.sv:166$1439_DATA[31:0]$1482
+     7/9: $1$memwr$\shadow$loopback_top.sv:166$1439_ADDR[2:0]$1481
+     8/9: $0\rd_ptr[2:0]
+     9/9: $0\wr_ptr[2:0]
+Creating decoders for process `\loopback_top.$loopback_top.sv:102$proc$1465'.
+     1/2: $0\frame_corrupted[0:0]
+     2/2: $0\rx_beat_cnt[2:0]
+Creating decoders for process `\loopback_top.$loopback_top.sv:79$proc$1451'.
+     1/1: $0\drop_frame[0:0]
+Creating decoders for process `\loopback_top.$loopback_top.sv:63$proc$1446'.
+     1/1: $0\tx_beat[2:0]
+Creating decoders for process `\reliable_link_rx.$reliable_link_rx.sv:223$proc$1436'.
+Creating decoders for process `\reliable_link_rx.$reliable_link_rx.sv:220$proc$1435'.
+Creating decoders for process `\reliable_link_rx.$reliable_link_rx.sv:112$proc$916'.
+     1/160: $32\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1433
+     2/160: $31\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1430
+     3/160: $30\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1427
+     4/160: $29\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1424
+     5/160: $28\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1421
+     6/160: $27\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1418
+     7/160: $26\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1415
+     8/160: $25\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1412
+     9/160: $24\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1409
+    10/160: $23\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1406
+    11/160: $22\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1403
+    12/160: $21\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1400
+    13/160: $20\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1397
+    14/160: $19\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1394
+    15/160: $18\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1391
+    16/160: $17\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1388
+    17/160: $16\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1385
+    18/160: $15\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1382
+    19/160: $14\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1379
+    20/160: $13\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1376
+    21/160: $12\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1373
+    22/160: $11\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1370
+    23/160: $10\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1367
+    24/160: $9\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1364
+    25/160: $8\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1361
+    26/160: $7\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1358
+    27/160: $6\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1355
+    28/160: $5\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1352
+    29/160: $4\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1349
+    30/160: $3\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1346
+    31/160: $2\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1343
+    32/160: $1\crc16_update$func$reliable_link_rx.sv:97$789.crc[15:0]$1340
+    33/160: $32\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1337
+    34/160: $31\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1334
+    35/160: $30\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1331
+    36/160: $29\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1328
+    37/160: $28\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1325
+    38/160: $27\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1322
+    39/160: $26\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1319
+    40/160: $25\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1316
+    41/160: $24\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1313
+    42/160: $23\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1310
+    43/160: $22\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1307
+    44/160: $21\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1304
+    45/160: $20\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1301
+    46/160: $19\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1298
+    47/160: $18\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1295
+    48/160: $17\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1292
+    49/160: $16\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1289
+    50/160: $15\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1286
+    51/160: $14\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1283
+    52/160: $13\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1280
+    53/160: $12\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1277
+    54/160: $11\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1274
+    55/160: $10\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1271
+    56/160: $9\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1268
+    57/160: $8\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1265
+    58/160: $7\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1262
+    59/160: $6\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1259
+    60/160: $5\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1256
+    61/160: $4\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1253
+    62/160: $3\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1250
+    63/160: $2\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1247
+    64/160: $1\crc16_update$func$reliable_link_rx.sv:96$788.crc[15:0]$1244
+    65/160: $32\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1241
+    66/160: $31\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1238
+    67/160: $30\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1235
+    68/160: $29\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1232
+    69/160: $28\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1229
+    70/160: $27\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1226
+    71/160: $26\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1223
+    72/160: $25\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1220
+    73/160: $24\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1217
+    74/160: $23\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1214
+    75/160: $22\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1211
+    76/160: $21\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1208
+    77/160: $20\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1205
+    78/160: $19\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1202
+    79/160: $18\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1199
+    80/160: $17\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1196
+    81/160: $16\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1193
+    82/160: $15\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1190
+    83/160: $14\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1187
+    84/160: $13\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1184
+    85/160: $12\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1181
+    86/160: $11\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1178
+    87/160: $10\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1175
+    88/160: $9\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1172
+    89/160: $8\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1169
+    90/160: $7\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1166
+    91/160: $6\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1163
+    92/160: $5\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1160
+    93/160: $4\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1157
+    94/160: $3\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1154
+    95/160: $2\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1151
+    96/160: $1\crc16_update$func$reliable_link_rx.sv:95$787.crc[15:0]$1148
+    97/160: $32\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1145
+    98/160: $31\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1142
+    99/160: $30\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1139
+   100/160: $29\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1136
+   101/160: $28\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1133
+   102/160: $27\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1130
+   103/160: $26\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1127
+   104/160: $25\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1124
+   105/160: $24\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1121
+   106/160: $23\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1118
+   107/160: $22\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1115
+   108/160: $21\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1112
+   109/160: $20\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1109
+   110/160: $19\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1106
+   111/160: $18\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1103
+   112/160: $17\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1100
+   113/160: $16\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1097
+   114/160: $15\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1094
+   115/160: $14\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1091
+   116/160: $13\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1088
+   117/160: $12\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1085
+   118/160: $11\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1082
+   119/160: $10\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1079
+   120/160: $9\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1076
+   121/160: $8\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1073
+   122/160: $7\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1070
+   123/160: $6\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1067
+   124/160: $5\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1064
+   125/160: $4\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1061
+   126/160: $3\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1058
+   127/160: $2\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1055
+   128/160: $1\crc16_update$func$reliable_link_rx.sv:94$786.crc[15:0]$1052
+   129/160: $32\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1049
+   130/160: $31\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1046
+   131/160: $30\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1043
+   132/160: $29\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1040
+   133/160: $28\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1037
+   134/160: $27\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1034
+   135/160: $26\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1031
+   136/160: $25\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1028
+   137/160: $24\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1025
+   138/160: $23\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1022
+   139/160: $22\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1019
+   140/160: $21\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1016
+   141/160: $20\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1013
+   142/160: $19\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1010
+   143/160: $18\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1007
+   144/160: $17\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1004
+   145/160: $16\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$1001
+   146/160: $15\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$998
+   147/160: $14\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$995
+   148/160: $13\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$992
+   149/160: $12\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$989
+   150/160: $11\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$986
+   151/160: $10\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$983
+   152/160: $9\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$980
+   153/160: $8\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$977
+   154/160: $7\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$974
+   155/160: $6\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$971
+   156/160: $5\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$968
+   157/160: $4\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$965
+   158/160: $3\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$962
+   159/160: $2\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$959
+   160/160: $1\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$956
+Creating decoders for process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+     1/13: $reliable_link_rx.sv:276$assert$895_EN
+     2/13: $reliable_link_rx.sv:274$assert$891_EN
+     3/13: $reliable_link_rx.sv:272$assert$887_EN
+     4/13: $reliable_link_rx.sv:270$assert$883_EN
+     5/13: $reliable_link_rx.sv:268$assert$879_EN
+     6/13: $reliable_link_rx.sv:263$assert$878_EN
+     7/13: $reliable_link_rx.sv:262$assert$875_EN
+     8/13: $reliable_link_rx.sv:256$assert$873_EN
+     9/13: $reliable_link_rx.sv:251$assert$871_EN
+    10/13: $reliable_link_rx.sv:245$assert$867_EN
+    11/13: $reliable_link_rx.sv:240$assert$865_EN
+    12/13: $reliable_link_rx.sv:235$assert$861_EN
+    13/13: $reliable_link_rx.sv:230$assert$859_EN
+Creating decoders for process `\reliable_link_rx.$reliable_link_rx.sv:224$proc$832'.
+     1/1: $reliable_link_rx.sv:224$assume$834_EN
+Creating decoders for process `\reliable_link_rx.$reliable_link_rx.sv:221$proc$831'.
+Creating decoders for process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+     1/17: $1$fordecl_block$761.index[31:0]$814
+     2/17: $0\payload[3][31:0]
+     3/17: $0\payload[2][31:0]
+     4/17: $0\payload[1][31:0]
+     5/17: $0\payload[0][31:0]
+     6/17: $0\deliver_after_ack[0:0]
+     7/17: $0\expected_sequence[7:0]
+     8/17: $0\deliver_index[2:0]
+     9/17: $0\received_crc[15:0]
+    10/17: $0\stat_delivered_words[31:0]
+    11/17: $0\stat_invalid_headers[31:0]
+    12/17: $0\stat_crc_errors[31:0]
+    13/17: $0\stat_duplicates_suppressed[31:0]
+    14/17: $0\beat_index[2:0]
+    15/17: $0\header_reg[31:0]
+    16/17: $0\state[1:0]
+    17/17: $0\stat_packets_accepted[31:0]
+Creating decoders for process `\reliable_link_rx.$reliable_link_rx.sv:117$proc$801'.
+     1/1: $1$mem2reg_rd$\payload$reliable_link_rx.sv:122$790_DATA[31:0]$807
+Creating decoders for process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:208$proc$2258'.
+Creating decoders for process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:205$proc$2257'.
+Creating decoders for process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+     1/7: $reliable_link_tx.sv:234$assert$2242_EN
+     2/7: $reliable_link_tx.sv:232$assert$2238_EN
+     3/7: $reliable_link_tx.sv:230$assert$2234_EN
+     4/7: $reliable_link_tx.sv:225$assert$2232_EN
+     5/7: $reliable_link_tx.sv:220$assert$2230_EN
+     6/7: $reliable_link_tx.sv:216$assert$2227_EN
+     7/7: $reliable_link_tx.sv:215$assert$2226_EN
+Creating decoders for process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:209$proc$2207'.
+     1/1: $reliable_link_tx.sv:209$assume$2209_EN
+Creating decoders for process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:206$proc$2206'.
+Creating decoders for process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+     1/275: $34\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2193
+     2/275: $33\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2190
+     3/275: $32\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2187
+     4/275: $31\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2184
+     5/275: $30\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2181
+     6/275: $29\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2178
+     7/275: $28\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2175
+     8/275: $27\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2172
+     9/275: $26\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2169
+    10/275: $25\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2166
+    11/275: $24\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2163
+    12/275: $23\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2160
+    13/275: $22\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2157
+    14/275: $21\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2154
+    15/275: $20\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2151
+    16/275: $19\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2148
+    17/275: $18\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2145
+    18/275: $17\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2142
+    19/275: $16\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2139
+    20/275: $15\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2136
+    21/275: $14\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2133
+    22/275: $13\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2130
+    23/275: $12\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2127
+    24/275: $11\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2124
+    25/275: $10\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2121
+    26/275: $9\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2118
+    27/275: $8\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2115
+    28/275: $7\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2112
+    29/275: $6\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2109
+    30/275: $5\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2106
+    31/275: $4\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2103
+    32/275: $3\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$2100
+    33/275: $34\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2097
+    34/275: $33\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2094
+    35/275: $32\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2091
+    36/275: $31\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2088
+    37/275: $30\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2085
+    38/275: $29\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2082
+    39/275: $28\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2079
+    40/275: $27\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2076
+    41/275: $26\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2073
+    42/275: $25\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2070
+    43/275: $24\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2067
+    44/275: $23\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2064
+    45/275: $22\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2061
+    46/275: $21\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2058
+    47/275: $20\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2055
+    48/275: $19\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2052
+    49/275: $18\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2049
+    50/275: $17\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2046
+    51/275: $16\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2043
+    52/275: $15\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2040
+    53/275: $14\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2037
+    54/275: $13\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2034
+    55/275: $12\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2031
+    56/275: $11\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2028
+    57/275: $10\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2025
+    58/275: $9\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2022
+    59/275: $8\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2019
+    60/275: $7\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2016
+    61/275: $6\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2013
+    62/275: $5\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2010
+    63/275: $4\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2007
+    64/275: $3\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$2004
+    65/275: $34\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$2001
+    66/275: $33\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1998
+    67/275: $32\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1995
+    68/275: $31\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1992
+    69/275: $30\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1989
+    70/275: $29\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1986
+    71/275: $28\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1983
+    72/275: $27\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1980
+    73/275: $26\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1977
+    74/275: $25\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1974
+    75/275: $24\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1971
+    76/275: $23\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1968
+    77/275: $22\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1965
+    78/275: $21\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1962
+    79/275: $20\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1959
+    80/275: $19\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1956
+    81/275: $18\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1953
+    82/275: $17\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1950
+    83/275: $16\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1947
+    84/275: $15\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1944
+    85/275: $14\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1941
+    86/275: $13\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1938
+    87/275: $12\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1935
+    88/275: $11\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1932
+    89/275: $10\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1929
+    90/275: $9\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1926
+    91/275: $8\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1923
+    92/275: $7\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1920
+    93/275: $6\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1917
+    94/275: $5\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1914
+    95/275: $4\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1911
+    96/275: $3\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1908
+    97/275: $34\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1905
+    98/275: $33\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1902
+    99/275: $32\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1899
+   100/275: $31\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1896
+   101/275: $30\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1893
+   102/275: $29\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1890
+   103/275: $28\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1887
+   104/275: $27\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1884
+   105/275: $26\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1881
+   106/275: $25\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1878
+   107/275: $24\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1875
+   108/275: $23\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1872
+   109/275: $22\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1869
+   110/275: $21\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1866
+   111/275: $20\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1863
+   112/275: $19\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1860
+   113/275: $18\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1857
+   114/275: $17\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1854
+   115/275: $16\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1851
+   116/275: $15\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1848
+   117/275: $14\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1845
+   118/275: $13\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1842
+   119/275: $12\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1839
+   120/275: $11\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1836
+   121/275: $10\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1833
+   122/275: $9\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1830
+   123/275: $8\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1827
+   124/275: $7\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1824
+   125/275: $6\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1821
+   126/275: $5\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1818
+   127/275: $4\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1815
+   128/275: $3\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1812
+   129/275: $34\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1809
+   130/275: $33\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1806
+   131/275: $32\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1803
+   132/275: $31\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1800
+   133/275: $30\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1797
+   134/275: $29\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1794
+   135/275: $28\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1791
+   136/275: $27\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1788
+   137/275: $26\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1785
+   138/275: $25\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1782
+   139/275: $24\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1779
+   140/275: $23\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1776
+   141/275: $22\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1773
+   142/275: $21\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1770
+   143/275: $20\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1767
+   144/275: $19\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1764
+   145/275: $18\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1761
+   146/275: $17\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1758
+   147/275: $16\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1755
+   148/275: $15\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1752
+   149/275: $14\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1749
+   150/275: $13\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1746
+   151/275: $12\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1743
+   152/275: $11\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1740
+   153/275: $10\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1737
+   154/275: $9\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1734
+   155/275: $8\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1731
+   156/275: $7\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1728
+   157/275: $6\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1725
+   158/275: $5\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1722
+   159/275: $4\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1719
+   160/275: $3\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1716
+   161/275: $3$memwr$\payload$reliable_link_tx.sv:140$1532_EN[31:0]$1710
+   162/275: $3$memwr$\payload$reliable_link_tx.sv:140$1532_DATA[31:0]$1709
+   163/275: $3$memwr$\payload$reliable_link_tx.sv:140$1532_ADDR[1:0]$1708
+   164/275: $2$memwr$\payload$reliable_link_tx.sv:140$1532_EN[31:0]$1706
+   165/275: $2$memwr$\payload$reliable_link_tx.sv:140$1532_DATA[31:0]$1705
+   166/275: $2$memwr$\payload$reliable_link_tx.sv:140$1532_ADDR[1:0]$1704
+   167/275: $2\crc16_update$func$reliable_link_tx.sv:92$1516.$fordecl_block$1.bit_index[31:0]$1703
+   168/275: $2\crc16_update$func$reliable_link_tx.sv:92$1516.fb[0:0]$1702
+   169/275: $2\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$1701
+   170/275: $2\crc16_update$func$reliable_link_tx.sv:92$1516.data[31:0]$1700
+   171/275: $2\crc16_update$func$reliable_link_tx.sv:92$1516.crc_in[15:0]$1699
+   172/275: $2\crc16_update$func$reliable_link_tx.sv:92$1516.$result[15:0]$1698
+   173/275: $2\crc16_update$func$reliable_link_tx.sv:91$1515.$fordecl_block$1.bit_index[31:0]$1697
+   174/275: $2\crc16_update$func$reliable_link_tx.sv:91$1515.fb[0:0]$1696
+   175/275: $2\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$1695
+   176/275: $2\crc16_update$func$reliable_link_tx.sv:91$1515.data[31:0]$1694
+   177/275: $2\crc16_update$func$reliable_link_tx.sv:91$1515.crc_in[15:0]$1693
+   178/275: $2\crc16_update$func$reliable_link_tx.sv:91$1515.$result[15:0]$1692
+   179/275: $2\crc16_update$func$reliable_link_tx.sv:90$1514.$fordecl_block$1.bit_index[31:0]$1691
+   180/275: $2\crc16_update$func$reliable_link_tx.sv:90$1514.fb[0:0]$1690
+   181/275: $2\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1689
+   182/275: $2\crc16_update$func$reliable_link_tx.sv:90$1514.data[31:0]$1688
+   183/275: $2\crc16_update$func$reliable_link_tx.sv:90$1514.crc_in[15:0]$1687
+   184/275: $2\crc16_update$func$reliable_link_tx.sv:90$1514.$result[15:0]$1686
+   185/275: $2\crc16_update$func$reliable_link_tx.sv:89$1513.$fordecl_block$1.bit_index[31:0]$1685
+   186/275: $2\crc16_update$func$reliable_link_tx.sv:89$1513.fb[0:0]$1684
+   187/275: $2\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1683
+   188/275: $2\crc16_update$func$reliable_link_tx.sv:89$1513.data[31:0]$1682
+   189/275: $2\crc16_update$func$reliable_link_tx.sv:89$1513.crc_in[15:0]$1681
+   190/275: $2\crc16_update$func$reliable_link_tx.sv:89$1513.$result[15:0]$1680
+   191/275: $2\crc16_update$func$reliable_link_tx.sv:88$1512.$fordecl_block$1.bit_index[31:0]$1679
+   192/275: $2\crc16_update$func$reliable_link_tx.sv:88$1512.fb[0:0]$1678
+   193/275: $2\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1677
+   194/275: $2\crc16_update$func$reliable_link_tx.sv:88$1512.data[31:0]$1676
+   195/275: $2\crc16_update$func$reliable_link_tx.sv:88$1512.crc_in[15:0]$1675
+   196/275: $2\crc16_update$func$reliable_link_tx.sv:88$1512.$result[15:0]$1674
+   197/275: $2\packet_crc$func$reliable_link_tx.sv:153$1511.crc[15:0]$1673
+   198/275: $2\packet_crc$func$reliable_link_tx.sv:153$1511.p3[31:0]$1672
+   199/275: $2\packet_crc$func$reliable_link_tx.sv:153$1511.p2[31:0]$1671
+   200/275: $2\packet_crc$func$reliable_link_tx.sv:153$1511.p1[31:0]$1670
+   201/275: $2\packet_crc$func$reliable_link_tx.sv:153$1511.p0[31:0]$1669
+   202/275: $2\packet_crc$func$reliable_link_tx.sv:153$1511.header[31:0]$1668
+   203/275: $2\packet_crc$func$reliable_link_tx.sv:153$1511.$result[15:0]$1667
+   204/275: $2\make_header$func$reliable_link_tx.sv:154$1510.message_last[0:0]$1666
+   205/275: $2\make_header$func$reliable_link_tx.sv:154$1510.payload_length[2:0]$1665
+   206/275: $2\make_header$func$reliable_link_tx.sv:154$1510.sequence_number[7:0]$1664
+   207/275: $2\make_header$func$reliable_link_tx.sv:154$1510.$result[31:0]$1663
+   208/275: $2\make_header$func$reliable_link_tx.sv:152$1509.message_last[0:0]$1662
+   209/275: $2\make_header$func$reliable_link_tx.sv:152$1509.payload_length[2:0]$1661
+   210/275: $2\make_header$func$reliable_link_tx.sv:152$1509.sequence_number[7:0]$1660
+   211/275: $2\make_header$func$reliable_link_tx.sv:152$1509.$result[31:0]$1659
+   212/275: $1$fordecl_block$5.index[31:0]$1606
+   213/275: $1$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1655
+   214/275: $1$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1654
+   215/275: $1$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1653
+   216/275: $1$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1652
+   217/275: $1$memwr$\payload$reliable_link_tx.sv:140$1532_EN[31:0]$1658
+   218/275: $1$memwr$\payload$reliable_link_tx.sv:140$1532_DATA[31:0]$1657
+   219/275: $1$memwr$\payload$reliable_link_tx.sv:140$1532_ADDR[1:0]$1656
+   220/275: $1\crc16_update$func$reliable_link_tx.sv:92$1516.$fordecl_block$1.bit_index[31:0]$1651
+   221/275: $1\crc16_update$func$reliable_link_tx.sv:92$1516.fb[0:0]$1650
+   222/275: $1\crc16_update$func$reliable_link_tx.sv:92$1516.crc[15:0]$1649
+   223/275: $1\crc16_update$func$reliable_link_tx.sv:92$1516.data[31:0]$1648
+   224/275: $1\crc16_update$func$reliable_link_tx.sv:92$1516.crc_in[15:0]$1647
+   225/275: $1\crc16_update$func$reliable_link_tx.sv:92$1516.$result[15:0]$1646
+   226/275: $1\crc16_update$func$reliable_link_tx.sv:91$1515.$fordecl_block$1.bit_index[31:0]$1645
+   227/275: $1\crc16_update$func$reliable_link_tx.sv:91$1515.fb[0:0]$1644
+   228/275: $1\crc16_update$func$reliable_link_tx.sv:91$1515.crc[15:0]$1643
+   229/275: $1\crc16_update$func$reliable_link_tx.sv:91$1515.data[31:0]$1642
+   230/275: $1\crc16_update$func$reliable_link_tx.sv:91$1515.crc_in[15:0]$1641
+   231/275: $1\crc16_update$func$reliable_link_tx.sv:91$1515.$result[15:0]$1640
+   232/275: $1\crc16_update$func$reliable_link_tx.sv:90$1514.$fordecl_block$1.bit_index[31:0]$1639
+   233/275: $1\crc16_update$func$reliable_link_tx.sv:90$1514.fb[0:0]$1638
+   234/275: $1\crc16_update$func$reliable_link_tx.sv:90$1514.crc[15:0]$1637
+   235/275: $1\crc16_update$func$reliable_link_tx.sv:90$1514.data[31:0]$1636
+   236/275: $1\crc16_update$func$reliable_link_tx.sv:90$1514.crc_in[15:0]$1635
+   237/275: $1\crc16_update$func$reliable_link_tx.sv:90$1514.$result[15:0]$1634
+   238/275: $1\crc16_update$func$reliable_link_tx.sv:89$1513.$fordecl_block$1.bit_index[31:0]$1633
+   239/275: $1\crc16_update$func$reliable_link_tx.sv:89$1513.fb[0:0]$1632
+   240/275: $1\crc16_update$func$reliable_link_tx.sv:89$1513.crc[15:0]$1631
+   241/275: $1\crc16_update$func$reliable_link_tx.sv:89$1513.data[31:0]$1630
+   242/275: $1\crc16_update$func$reliable_link_tx.sv:89$1513.crc_in[15:0]$1629
+   243/275: $1\crc16_update$func$reliable_link_tx.sv:89$1513.$result[15:0]$1628
+   244/275: $1\crc16_update$func$reliable_link_tx.sv:88$1512.$fordecl_block$1.bit_index[31:0]$1627
+   245/275: $1\crc16_update$func$reliable_link_tx.sv:88$1512.fb[0:0]$1626
+   246/275: $1\crc16_update$func$reliable_link_tx.sv:88$1512.crc[15:0]$1625
+   247/275: $1\crc16_update$func$reliable_link_tx.sv:88$1512.data[31:0]$1624
+   248/275: $1\crc16_update$func$reliable_link_tx.sv:88$1512.crc_in[15:0]$1623
+   249/275: $1\crc16_update$func$reliable_link_tx.sv:88$1512.$result[15:0]$1622
+   250/275: $1\packet_crc$func$reliable_link_tx.sv:153$1511.crc[15:0]$1621
+   251/275: $1\packet_crc$func$reliable_link_tx.sv:153$1511.p3[31:0]$1620
+   252/275: $1\packet_crc$func$reliable_link_tx.sv:153$1511.p2[31:0]$1619
+   253/275: $1\packet_crc$func$reliable_link_tx.sv:153$1511.p1[31:0]$1618
+   254/275: $1\packet_crc$func$reliable_link_tx.sv:153$1511.p0[31:0]$1617
+   255/275: $1\packet_crc$func$reliable_link_tx.sv:153$1511.header[31:0]$1616
+   256/275: $1\packet_crc$func$reliable_link_tx.sv:153$1511.$result[15:0]$1615
+   257/275: $1\make_header$func$reliable_link_tx.sv:154$1510.message_last[0:0]$1614
+   258/275: $1\make_header$func$reliable_link_tx.sv:154$1510.payload_length[2:0]$1613
+   259/275: $1\make_header$func$reliable_link_tx.sv:154$1510.sequence_number[7:0]$1612
+   260/275: $1\make_header$func$reliable_link_tx.sv:154$1510.$result[31:0]$1611
+   261/275: $1\make_header$func$reliable_link_tx.sv:152$1509.message_last[0:0]$1610
+   262/275: $1\make_header$func$reliable_link_tx.sv:152$1509.payload_length[2:0]$1609
+   263/275: $1\make_header$func$reliable_link_tx.sv:152$1509.sequence_number[7:0]$1608
+   264/275: $1\make_header$func$reliable_link_tx.sv:152$1509.$result[31:0]$1607
+   265/275: $0\timeout_count[4:0]
+   266/275: $0\beat_index[2:0]
+   267/275: $0\crc_reg[15:0]
+   268/275: $0\header_reg[31:0]
+   269/275: $0\sequence_reg[7:0]
+   270/275: $0\message_last_reg[0:0]
+   271/275: $0\payload_count[2:0]
+   272/275: $0\state[1:0]
+   273/275: $0\stat_retransmissions[31:0]
+   274/275: $0\stat_frame_attempts[31:0]
+   275/275: $0\stat_packets_accepted[31:0]
+Creating decoders for process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:104$proc$1547'.
+     1/1: $1\frame_data[31:0]
+Creating decoders for process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:98$proc$1533'.
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\reliable_link_rx.\packet_crc$func$reliable_link_rx.sv:112$763.$result' from process `\reliable_link_rx.$reliable_link_rx.sv:112$proc$916'.
+No latch inferred for signal `\reliable_link_rx.\crc16_update$func$reliable_link_rx.sv:93$785.$fordecl_block$759.bit_index' from process `\reliable_link_rx.$reliable_link_rx.sv:112$proc$916'.
+No latch inferred for signal `\reliable_link_rx.\crc16_update$func$reliable_link_rx.sv:94$786.$fordecl_block$759.bit_index' from process `\reliable_link_rx.$reliable_link_rx.sv:112$proc$916'.
+No latch inferred for signal `\reliable_link_rx.\crc16_update$func$reliable_link_rx.sv:95$787.$fordecl_block$759.bit_index' from process `\reliable_link_rx.$reliable_link_rx.sv:112$proc$916'.
+No latch inferred for signal `\reliable_link_rx.\crc16_update$func$reliable_link_rx.sv:96$788.$fordecl_block$759.bit_index' from process `\reliable_link_rx.$reliable_link_rx.sv:112$proc$916'.
+No latch inferred for signal `\reliable_link_rx.\crc16_update$func$reliable_link_rx.sv:97$789.$fordecl_block$759.bit_index' from process `\reliable_link_rx.$reliable_link_rx.sv:112$proc$916'.
+No latch inferred for signal `\reliable_link_rx.\app_valid' from process `\reliable_link_rx.$reliable_link_rx.sv:117$proc$801'.
+No latch inferred for signal `\reliable_link_rx.\app_data' from process `\reliable_link_rx.$reliable_link_rx.sv:117$proc$801'.
+No latch inferred for signal `\reliable_link_rx.\app_last' from process `\reliable_link_rx.$reliable_link_rx.sv:117$proc$801'.
+No latch inferred for signal `\reliable_link_rx.\frame_ready' from process `\reliable_link_rx.$reliable_link_rx.sv:117$proc$801'.
+No latch inferred for signal `\reliable_link_rx.\ack_valid' from process `\reliable_link_rx.$reliable_link_rx.sv:117$proc$801'.
+No latch inferred for signal `\reliable_link_rx.\ack_seq' from process `\reliable_link_rx.$reliable_link_rx.sv:117$proc$801'.
+No latch inferred for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\app_ready' from process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:104$proc$1547'.
+No latch inferred for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\frame_valid' from process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:104$proc$1547'.
+No latch inferred for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\frame_data' from process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:104$proc$1547'.
+No latch inferred for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\frame_last' from process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:104$proc$1547'.
+No latch inferred for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\payload_word[0]' from process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:98$proc$1533'.
+No latch inferred for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\payload_word[1]' from process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:98$proc$1533'.
+No latch inferred for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\payload_word[2]' from process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:98$proc$1533'.
+No latch inferred for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\payload_word[3]' from process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:98$proc$1533'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\loopback_top.\f_past_valid' using process `\loopback_top.$loopback_top.sv:180$proc$1491'.
+  created $dff cell `$procdff$5456' with positive edge clock.
+Creating register for signal `\loopback_top.\wr_ptr' using process `\loopback_top.$loopback_top.sv:159$proc$1476'.
+  created $dff cell `$procdff$5457' with positive edge clock.
+Creating register for signal `\loopback_top.\rd_ptr' using process `\loopback_top.$loopback_top.sv:159$proc$1476'.
+  created $dff cell `$procdff$5458' with positive edge clock.
+Creating register for signal `\loopback_top.\fifo_count' using process `\loopback_top.$loopback_top.sv:159$proc$1476'.
+  created $dff cell `$procdff$5459' with positive edge clock.
+Creating register for signal `\loopback_top.$memwr$\shadow$loopback_top.sv:166$1439_ADDR' using process `\loopback_top.$loopback_top.sv:159$proc$1476'.
+  created $dff cell `$procdff$5460' with positive edge clock.
+Creating register for signal `\loopback_top.$memwr$\shadow$loopback_top.sv:166$1439_DATA' using process `\loopback_top.$loopback_top.sv:159$proc$1476'.
+  created $dff cell `$procdff$5461' with positive edge clock.
+Creating register for signal `\loopback_top.$memwr$\shadow$loopback_top.sv:166$1439_EN' using process `\loopback_top.$loopback_top.sv:159$proc$1476'.
+  created $dff cell `$procdff$5462' with positive edge clock.
+Creating register for signal `\loopback_top.\rx_beat_cnt' using process `\loopback_top.$loopback_top.sv:102$proc$1465'.
+  created $dff cell `$procdff$5463' with positive edge clock.
+Creating register for signal `\loopback_top.\frame_corrupted' using process `\loopback_top.$loopback_top.sv:102$proc$1465'.
+  created $dff cell `$procdff$5464' with positive edge clock.
+Creating register for signal `\loopback_top.\drop_frame' using process `\loopback_top.$loopback_top.sv:79$proc$1451'.
+  created $dff cell `$procdff$5465' with positive edge clock.
+Creating register for signal `\loopback_top.\tx_beat' using process `\loopback_top.$loopback_top.sv:63$proc$1446'.
+  created $dff cell `$procdff$5466' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:226$764$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5467' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:229$765$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5468' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:234$766$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5469' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:239$767$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5470' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:244$768$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5471' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:250$769$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5472' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:251$770$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5473' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:261$771$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5474' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:262$772$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5475' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:263$773$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5476' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:268$774$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5477' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:269$775$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5478' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:270$776$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5479' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:271$777$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5480' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:272$778$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5481' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:273$779$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5482' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:274$780$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5483' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:275$781$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5484' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:276$782$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5485' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$past$reliable_link_rx.sv:277$783$0' using process `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+  created $dff cell `$procdff$5486' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\f_past_valid' using process `\reliable_link_rx.$reliable_link_rx.sv:221$proc$831'.
+  created $dff cell `$procdff$5487' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\stat_packets_accepted' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5488' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\state' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5489' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\header_reg' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5490' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\beat_index' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5491' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\stat_duplicates_suppressed' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5492' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\stat_crc_errors' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5493' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\stat_invalid_headers' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5494' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\stat_delivered_words' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5495' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\received_crc' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5496' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\deliver_index' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5497' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\expected_sequence' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5498' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\deliver_after_ack' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5499' with positive edge clock.
+Creating register for signal `\reliable_link_rx.$fordecl_block$761.index' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5500' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\payload[0]' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5501' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\payload[1]' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5502' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\payload[2]' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5503' with positive edge clock.
+Creating register for signal `\reliable_link_rx.\payload[3]' using process `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+  created $dff cell `$procdff$5504' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:211$1517$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5505' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:214$1518$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5506' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:215$1519$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5507' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:216$1520$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5508' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:223$1521$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5509' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:230$1522$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5510' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:231$1523$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5511' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:232$1524$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5512' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:233$1525$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5513' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:234$1526$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5514' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$past$reliable_link_tx.sv:235$1527$0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+  created $dff cell `$procdff$5515' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\f_past_valid' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:206$proc$2206'.
+  created $dff cell `$procdff$5516' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\stat_packets_accepted' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5517' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\stat_frame_attempts' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5518' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\stat_retransmissions' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5519' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\state' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5520' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\payload_count' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5521' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\message_last_reg' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5522' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\sequence_reg' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5523' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\header_reg' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5524' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc_reg' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5525' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\beat_index' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5526' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\timeout_count' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5527' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$fordecl_block$5.index' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5528' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\make_header$func$reliable_link_tx.sv:152$1509.$result' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5529' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\make_header$func$reliable_link_tx.sv:152$1509.sequence_number' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5530' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\make_header$func$reliable_link_tx.sv:152$1509.payload_length' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5531' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\make_header$func$reliable_link_tx.sv:152$1509.message_last' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5532' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\make_header$func$reliable_link_tx.sv:154$1510.$result' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5533' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\make_header$func$reliable_link_tx.sv:154$1510.sequence_number' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5534' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\make_header$func$reliable_link_tx.sv:154$1510.payload_length' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5535' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\make_header$func$reliable_link_tx.sv:154$1510.message_last' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5536' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\packet_crc$func$reliable_link_tx.sv:153$1511.$result' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5537' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\packet_crc$func$reliable_link_tx.sv:153$1511.header' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5538' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\packet_crc$func$reliable_link_tx.sv:153$1511.p0' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5539' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\packet_crc$func$reliable_link_tx.sv:153$1511.p1' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5540' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\packet_crc$func$reliable_link_tx.sv:153$1511.p2' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5541' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\packet_crc$func$reliable_link_tx.sv:153$1511.p3' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5542' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\packet_crc$func$reliable_link_tx.sv:153$1511.crc' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5543' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:88$1512.$result' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5544' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:88$1512.crc_in' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5545' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:88$1512.data' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5546' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:88$1512.crc' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5547' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:88$1512.fb' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5548' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:88$1512.$fordecl_block$1.bit_index' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5549' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:89$1513.$result' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5550' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:89$1513.crc_in' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5551' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:89$1513.data' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5552' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:89$1513.crc' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5553' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:89$1513.fb' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5554' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:89$1513.$fordecl_block$1.bit_index' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5555' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:90$1514.$result' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5556' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:90$1514.crc_in' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5557' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:90$1514.data' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5558' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:90$1514.crc' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5559' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:90$1514.fb' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5560' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:90$1514.$fordecl_block$1.bit_index' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5561' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:91$1515.$result' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5562' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:91$1515.crc_in' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5563' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:91$1515.data' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5564' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:91$1515.crc' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5565' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:91$1515.fb' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5566' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:91$1515.$fordecl_block$1.bit_index' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5567' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:92$1516.$result' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5568' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:92$1516.crc_in' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5569' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:92$1516.data' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5570' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:92$1516.crc' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5571' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:92$1516.fb' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5572' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.\crc16_update$func$reliable_link_tx.sv:92$1516.$fordecl_block$1.bit_index' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5573' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$memwr$\payload$reliable_link_tx.sv:134$1528_EN' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5574' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$memwr$\payload$reliable_link_tx.sv:134$1529_EN' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5575' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$memwr$\payload$reliable_link_tx.sv:134$1530_EN' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5576' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$memwr$\payload$reliable_link_tx.sv:134$1531_EN' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5577' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$memwr$\payload$reliable_link_tx.sv:140$1532_ADDR' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5578' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$memwr$\payload$reliable_link_tx.sv:140$1532_DATA' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5579' with positive edge clock.
+Creating register for signal `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$memwr$\payload$reliable_link_tx.sv:140$1532_EN' using process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+  created $dff cell `$procdff$5580' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `loopback_top.$loopback_top.sv:182$proc$1506'.
+Removing empty process `loopback_top.$loopback_top.sv:179$proc$1505'.
+Found and cleaned up 3 empty switches in `\loopback_top.$loopback_top.sv:185$proc$1496'.
+Removing empty process `loopback_top.$loopback_top.sv:185$proc$1496'.
+Found and cleaned up 1 empty switch in `\loopback_top.$loopback_top.sv:183$proc$1492'.
+Removing empty process `loopback_top.$loopback_top.sv:183$proc$1492'.
+Removing empty process `loopback_top.$loopback_top.sv:180$proc$1491'.
+Found and cleaned up 3 empty switches in `\loopback_top.$loopback_top.sv:159$proc$1476'.
+Removing empty process `loopback_top.$loopback_top.sv:159$proc$1476'.
+Found and cleaned up 3 empty switches in `\loopback_top.$loopback_top.sv:102$proc$1465'.
+Removing empty process `loopback_top.$loopback_top.sv:102$proc$1465'.
+Found and cleaned up 2 empty switches in `\loopback_top.$loopback_top.sv:79$proc$1451'.
+Removing empty process `loopback_top.$loopback_top.sv:79$proc$1451'.
+Found and cleaned up 2 empty switches in `\loopback_top.$loopback_top.sv:63$proc$1446'.
+Removing empty process `loopback_top.$loopback_top.sv:63$proc$1446'.
+Removing empty process `reliable_link_rx.$reliable_link_rx.sv:223$proc$1436'.
+Removing empty process `reliable_link_rx.$reliable_link_rx.sv:220$proc$1435'.
+Found and cleaned up 160 empty switches in `\reliable_link_rx.$reliable_link_rx.sv:112$proc$916'.
+Removing empty process `reliable_link_rx.$reliable_link_rx.sv:112$proc$916'.
+Found and cleaned up 8 empty switches in `\reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+Removing empty process `reliable_link_rx.$reliable_link_rx.sv:226$proc$836'.
+Found and cleaned up 1 empty switch in `\reliable_link_rx.$reliable_link_rx.sv:224$proc$832'.
+Removing empty process `reliable_link_rx.$reliable_link_rx.sv:224$proc$832'.
+Removing empty process `reliable_link_rx.$reliable_link_rx.sv:221$proc$831'.
+Found and cleaned up 12 empty switches in `\reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+Removing empty process `reliable_link_rx.$reliable_link_rx.sv:126$proc$811'.
+Found and cleaned up 1 empty switch in `\reliable_link_rx.$reliable_link_rx.sv:117$proc$801'.
+Removing empty process `reliable_link_rx.$reliable_link_rx.sv:117$proc$801'.
+Removing empty process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:208$proc$2258'.
+Removing empty process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:205$proc$2257'.
+Found and cleaned up 3 empty switches in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+Removing empty process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:211$proc$2211'.
+Found and cleaned up 1 empty switch in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:209$proc$2207'.
+Removing empty process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:209$proc$2207'.
+Removing empty process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:206$proc$2206'.
+Found and cleaned up 168 empty switches in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+Removing empty process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:120$proc$1551'.
+Found and cleaned up 1 empty switch in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:104$proc$1547'.
+Removing empty process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:104$proc$1547'.
+Removing empty process `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:98$proc$1533'.
+Cleaned up 369 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module loopback_top.
+<suppressed ~17 debug messages>
+Optimizing module reliable_link_rx.
+<suppressed ~203 debug messages>
+Optimizing module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+<suppressed ~514 debug messages>
+
+4.3. Executing FUTURE pass.
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module loopback_top.
+Optimizing module reliable_link_rx.
+Optimizing module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module loopback_top...
+Checking module reliable_link_rx...
+Checking module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100...
+Found and reported 0 problems.
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \loopback_top..
+Finding unused cells or wires in module \reliable_link_rx..
+Finding unused cells or wires in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+Removed 402 unused cells and 2169 unused wires.
+<suppressed ~439 debug messages>
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module loopback_top.
+Optimizing module reliable_link_rx.
+Optimizing module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\loopback_top'.
+Computing hashes of 72 cells of `\loopback_top'.
+Finding duplicate cells in `\loopback_top'.
+Computing hashes of 71 cells of `\loopback_top'.
+Finding duplicate cells in `\loopback_top'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\reliable_link_rx'.
+Computing hashes of 731 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+Computing hashes of 697 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+Computing hashes of 693 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+Computing hashes of 692 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+<suppressed ~117 debug messages>
+Finding identical cells in module `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Computing hashes of 1153 cells of `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Computing hashes of 955 cells of `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Computing hashes of 954 cells of `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+<suppressed ~597 debug messages>
+Removed a total of 239 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \loopback_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$2291.
+    dead port 2/2 on $mux $procmux$2285.
+    dead port 2/2 on $mux $procmux$2279.
+Running muxtree optimizer on module \reliable_link_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$4783.
+    dead port 2/2 on $mux $procmux$4775.
+    dead port 2/2 on $mux $procmux$4767.
+    dead port 2/2 on $mux $procmux$4759.
+    dead port 2/2 on $mux $procmux$4756.
+    dead port 2/2 on $mux $procmux$4748.
+    dead port 2/2 on $mux $procmux$4745.
+    dead port 2/2 on $mux $procmux$4737.
+    dead port 2/2 on $mux $procmux$4734.
+    dead port 2/2 on $mux $procmux$3136.
+    dead port 2/2 on $mux $procmux$3133.
+Removed 14 multiplexer ports.
+<suppressed ~1240 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \loopback_top.
+    Consolidated identical input bits for $mux cell $procmux$2276:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$2276_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$2276_Y [0]
+      New connections: $procmux$2276_Y [31:1] = { $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] $procmux$2276_Y [0] }
+  Optimizing cells in module \loopback_top.
+    Consolidated identical input bits for $mux cell $procmux$2297:
+      Old ports: A=0, B=$2$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1486, Y=$0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479
+      New ports: A=1'0, B=$procmux$2276_Y [0], Y=$0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0]
+      New connections: $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [31:1] = { $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] $0$memwr$\shadow$loopback_top.sv:166$1439_EN[31:0]$1479 [0] }
+  Optimizing cells in module \loopback_top.
+  Optimizing cells in module \reliable_link_rx.
+  Optimizing cells in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+    Consolidated identical input bits for $mux cell $procmux$5158:
+      Old ports: A=32'11111111111111111111111111111111, B=0, Y=$0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0]
+      New connections: $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [31:1] = { $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1528_EN[31:0]$1598 [0] }
+    Consolidated identical input bits for $mux cell $procmux$5149:
+      Old ports: A=32'11111111111111111111111111111111, B=0, Y=$0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0]
+      New connections: $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [31:1] = { $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1531_EN[31:0]$1601 [0] }
+    Consolidated identical input bits for $mux cell $procmux$5152:
+      Old ports: A=32'11111111111111111111111111111111, B=0, Y=$0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0]
+      New connections: $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [31:1] = { $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1530_EN[31:0]$1600 [0] }
+    Consolidated identical input bits for $mux cell $procmux$5155:
+      Old ports: A=32'11111111111111111111111111111111, B=0, Y=$0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0]
+      New connections: $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [31:1] = { $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] $0$memwr$\payload$reliable_link_tx.sv:134$1529_EN[31:0]$1599 [0] }
+    New ctrl vector for $pmux cell $procmux$4761: { $auto$opt_reduce.cc:137:opt_pmux$6228 $procmux$5413_CMP }
+  Optimizing cells in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+Performed a total of 8 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\loopback_top'.
+Computing hashes of 68 cells of `\loopback_top'.
+Finding duplicate cells in `\loopback_top'.
+Computing hashes of 66 cells of `\loopback_top'.
+Finding duplicate cells in `\loopback_top'.
+Computing hashes of 65 cells of `\loopback_top'.
+Finding duplicate cells in `\loopback_top'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `\reliable_link_rx'.
+Computing hashes of 692 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+Computing hashes of 687 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+Computing hashes of 686 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+<suppressed ~18 debug messages>
+Finding identical cells in module `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Computing hashes of 943 cells of `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Computing hashes of 936 cells of `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Computing hashes of 935 cells of `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+<suppressed ~24 debug messages>
+Removed a total of 17 cells.
+
+4.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \loopback_top..
+Finding unused cells or wires in module \reliable_link_rx..
+Finding unused cells or wires in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+Removed 0 unused cells and 271 unused wires.
+<suppressed ~3 debug messages>
+
+4.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module loopback_top.
+Optimizing module reliable_link_rx.
+Optimizing module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+
+4.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \loopback_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reliable_link_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1198 debug messages>
+
+4.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \loopback_top.
+  Optimizing cells in module \reliable_link_rx.
+  Optimizing cells in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+Performed a total of 0 changes.
+
+4.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\loopback_top'.
+Computing hashes of 65 cells of `\loopback_top'.
+Finding duplicate cells in `\loopback_top'.
+Finding identical cells in module `\reliable_link_rx'.
+Computing hashes of 686 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+Finding identical cells in module `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Computing hashes of 935 cells of `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Removed a total of 0 cells.
+
+4.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \loopback_top..
+Finding unused cells or wires in module \reliable_link_rx..
+Finding unused cells or wires in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+
+4.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module loopback_top.
+Optimizing module reliable_link_rx.
+Optimizing module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+
+4.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+4.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 3) from port B of cell loopback_top.$loopback_top.sv:67$add$1449 ($add).
+Removed top 31 bits (of 32) from port A of cell loopback_top.$loopback_top.sv:88$shl$1454 ($shl).
+Removed top 31 bits (of 32) from port A of cell loopback_top.$loopback_top.sv:88$shl$1455 ($shl).
+Removed top 31 bits (of 32) from port A of cell loopback_top.$loopback_top.sv:88$shl$1457 ($shl).
+Removed top 1 bits (of 3) from port B of cell loopback_top.$loopback_top.sv:89$eq$1459 ($eq).
+Removed top 2 bits (of 3) from port B of cell loopback_top.$loopback_top.sv:167$add$1487 ($add).
+Removed top 2 bits (of 3) from port B of cell loopback_top.$loopback_top.sv:170$add$1488 ($add).
+Removed top 3 bits (of 4) from port B of cell loopback_top.$loopback_top.sv:172$add$1489 ($add).
+Removed top 3 bits (of 4) from port B of cell loopback_top.$loopback_top.sv:172$sub$1490 ($sub).
+Removed top 2 bits (of 3) from port B of cell reliable_link_rx.$reliable_link_rx.sv:106$ge$792 ($ge).
+Removed top 7 bits (of 8) from port B of cell reliable_link_rx.$reliable_link_rx.sv:115$sub$799 ($sub).
+Removed top 2 bits (of 3) from port B of cell reliable_link_rx.$reliable_link_rx.sv:161$add$818 ($add).
+Removed top 31 bits (of 32) from port B of cell reliable_link_rx.$reliable_link_rx.sv:171$add$821 ($add).
+Removed top 31 bits (of 32) from port B of cell reliable_link_rx.$reliable_link_rx.sv:173$add$822 ($add).
+Removed top 7 bits (of 8) from port B of cell reliable_link_rx.$reliable_link_rx.sv:177$add$823 ($add).
+Removed top 31 bits (of 32) from port B of cell reliable_link_rx.$reliable_link_rx.sv:179$add$824 ($add).
+Removed top 31 bits (of 32) from port B of cell reliable_link_rx.$reliable_link_rx.sv:182$add$825 ($add).
+Removed top 31 bits (of 32) from port B of cell reliable_link_rx.$reliable_link_rx.sv:199$add$827 ($add).
+Removed top 2 bits (of 3) from port B of cell reliable_link_rx.$reliable_link_rx.sv:200$sub$828 ($sub).
+Removed top 2 bits (of 3) from port B of cell reliable_link_rx.$reliable_link_rx.sv:204$add$830 ($add).
+Removed top 7 bits (of 8) from port B of cell reliable_link_rx.$reliable_link_rx.sv:262$add$876 ($add).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2340 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2343 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2346 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2349 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2352 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2355 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2358 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2361 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2364 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2367 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2370 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2373 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2376 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2379 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2382 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2385 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2388 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2391 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2394 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2397 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2400 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2403 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2406 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2409 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2412 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2415 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2418 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2421 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2424 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2427 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2430 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2433 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2436 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2439 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2442 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2445 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2448 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2451 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2454 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2457 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2460 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2463 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2466 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2469 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2472 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2475 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2478 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2481 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2484 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2487 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2490 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2493 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2496 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2499 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2502 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2505 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2508 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2511 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2514 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2517 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2520 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2523 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2526 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2529 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2532 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2535 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2538 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2541 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2544 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2547 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2550 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2553 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2556 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2559 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2562 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2565 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2568 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2571 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2574 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2577 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2580 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2583 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2586 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2589 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2592 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2595 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2598 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2601 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2604 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2607 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2610 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2613 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2616 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2619 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2622 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2625 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2628 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2631 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2634 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2637 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2640 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2643 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2646 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2649 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2652 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2655 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2658 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2661 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2664 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2667 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2670 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2673 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2676 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2679 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2682 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2685 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2688 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2691 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2694 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2697 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2700 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2703 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2706 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2709 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2712 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2715 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2718 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2721 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2724 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2727 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2730 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2733 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2736 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2739 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2742 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2745 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2748 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2751 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2754 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2757 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2760 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2763 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2766 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2769 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2772 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2775 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2778 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2781 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2784 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2787 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2790 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2793 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2796 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2799 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2802 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2805 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2808 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2811 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2814 ($mux).
+Removed top 3 bits (of 16) from mux cell reliable_link_rx.$procmux$2817 ($mux).
+Removed top 1 bits (of 3) from port B of cell reliable_link_rx.$procmux$2887_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell reliable_link_rx.$procmux$2903_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell reliable_link_rx.$procmux$2920_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell reliable_link_rx.$procmux$3097_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell reliable_link_rx.$procmux$3104_CMP0 ($eq).
+Removed top 1 bits (of 16) from wire reliable_link_rx.$3\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$962.
+Removed top 2 bits (of 16) from wire reliable_link_rx.$2\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$959.
+Removed top 3 bits (of 16) from wire reliable_link_rx.$1\crc16_update$func$reliable_link_rx.sv:93$785.crc[15:0]$956.
+Removed top 30 address bits (of 32) from memory init port $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$auto$proc_memwr.cc:46:proc_memwr$5582 (payload).
+Removed top 30 address bits (of 32) from memory init port $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$auto$proc_memwr.cc:46:proc_memwr$5583 (payload).
+Removed top 30 address bits (of 32) from memory init port $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$auto$proc_memwr.cc:46:proc_memwr$5584 (payload).
+Removed top 30 address bits (of 32) from memory init port $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$auto$proc_memwr.cc:46:proc_memwr$5585 (payload).
+Removed top 30 address bits (of 32) from memory read port $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:100$memrd$1545$\payload (payload).
+Removed top 30 address bits (of 32) from memory read port $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:100$memrd$1542$\payload (payload).
+Removed top 30 address bits (of 32) from memory read port $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:100$memrd$1539$\payload (payload).
+Removed top 30 address bits (of 32) from memory read port $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:100$memrd$1536$\payload (payload).
+Removed top 31 bits (of 32) from port A of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:100$lt$1535 ($lt).
+Removed top 31 bits (of 32) from port A of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:100$lt$1538 ($lt).
+Removed top 30 bits (of 32) from port A of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:100$lt$1541 ($lt).
+Removed top 30 bits (of 32) from port A of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:100$lt$1544 ($lt).
+Removed top 1 bits (of 3) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:141$eq$1711 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:146$add$1714 ($add).
+Removed top 2 bits (of 3) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:170$add$2197 ($add).
+Removed top 7 bits (of 8) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:177$add$2200 ($add).
+Removed top 31 bits (of 32) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:181$add$2201 ($add).
+Removed top 31 bits (of 32) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:186$add$2203 ($add).
+Removed top 31 bits (of 32) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:187$add$2204 ($add).
+Removed top 4 bits (of 5) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:190$add$2205 ($add).
+Removed top 7 bits (of 8) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:216$add$2228 ($add).
+Removed top 3 bits (of 5) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:220$le$2231 ($le).
+Removed top 3 bits (of 5) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$reliable_link_tx.sv:223$eq$2251 ($eq).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3131 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3141 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3151 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3161 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3171 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3181 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3191 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3201 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3211 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3221 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3231 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3241 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3251 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3261 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3271 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3281 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3291 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3301 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3311 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3321 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3331 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3341 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3351 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3361 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3371 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3381 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3391 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3401 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3411 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3421 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3431 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3441 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3451 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3461 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3471 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3481 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3491 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3501 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3511 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3521 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3531 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3541 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3551 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3561 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3571 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3581 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3591 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3601 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3611 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3621 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3631 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3641 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3651 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3661 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3671 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3681 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3691 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3701 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3711 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3721 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3731 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3741 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3751 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3761 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3771 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3781 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3791 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3801 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3811 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3821 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3831 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3841 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3851 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3861 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3871 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3881 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3891 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3901 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3911 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3921 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3931 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3941 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3951 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3961 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3971 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3981 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$3991 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4001 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4011 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4021 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4031 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4041 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4051 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4061 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4071 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4081 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4091 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4101 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4111 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4121 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4131 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4141 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4151 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4161 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4171 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4181 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4191 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4201 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4211 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4221 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4231 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4241 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4251 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4261 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4271 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4281 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4291 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4301 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4311 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4321 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4331 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4341 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4351 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4361 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4371 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4381 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4391 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4401 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4411 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4421 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4431 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4441 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4451 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4461 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4471 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4481 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4491 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4501 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4511 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4521 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4531 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4541 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4551 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4561 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4571 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4581 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4591 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4601 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4611 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4621 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4631 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4641 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4651 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4661 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4671 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4681 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4691 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4701 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4711 ($mux).
+Removed top 3 bits (of 16) from mux cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4721 ($mux).
+Removed top 1 bits (of 2) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$5406_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$5452_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$5453_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$5454_CMP0 ($eq).
+Removed top 3 bits (of 16) from wire $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.$procmux$4721_Y.
+
+4.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \loopback_top..
+Finding unused cells or wires in module \reliable_link_rx..
+Finding unused cells or wires in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~2 debug messages>
+
+4.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.11. Executing OPT pass (performing simple optimizations).
+
+4.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module loopback_top.
+Optimizing module reliable_link_rx.
+<suppressed ~6 debug messages>
+Optimizing module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100.
+
+4.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\loopback_top'.
+Computing hashes of 64 cells of `\loopback_top'.
+Finding duplicate cells in `\loopback_top'.
+Finding identical cells in module `\reliable_link_rx'.
+Computing hashes of 686 cells of `\reliable_link_rx'.
+Finding duplicate cells in `\reliable_link_rx'.
+Finding identical cells in module `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Computing hashes of 927 cells of `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100'.
+Removed a total of 0 cells.
+
+4.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \loopback_top..
+Finding unused cells or wires in module \reliable_link_rx..
+Finding unused cells or wires in module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100..
+Removed 3 unused cells and 6 unused wires.
+<suppressed ~4 debug messages>
+
+4.11.4. Finished fast OPT passes.
+
+4.12. Executing SORT pass.
+
+4.13. Printing statistics.
+
+=== $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      929 wires
+     9930 wire bits
+       28 public wires
+      376 public wire bits
+       15 ports
+      177 port bits
+      927 cells
+        8   $add
+        9   $check
+       23   $dff
+       15   $eq
+        3   $ge
+        1   $le
+        9   $logic_and
+        4   $logic_not
+        4   $logic_or
+        4   $lt
+        1   $mem_v2
+      538   $mux
+        1   $ne
+      159   $not
+        8   $pmux
+        1   $reduce_or
+      139   $xor
+
+=== loopback_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       81 wires
+      855 wire bits
+       42 public wires
+      473 public wire bits
+        5 ports
+       36 port bits
+       62 cells
+        4   $add
+        6   $anyseq
+        5   $check
+        6   $dff
+        2   $eq
+        6   $logic_and
+        2   $logic_not
+        1   $mem_v2
+       21   $mux
+        1   $ne
+        2   $or
+        1   $reduce_bool
+        3   $shl
+        1   $sub
+        1   $xor
+        2 submodules
+        1   $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+        1   reliable_link_rx
+
+=== reliable_link_rx ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      704 wires
+     6166 wire bits
+       63 public wires
+      968 public wire bits
+       17 ports
+      241 port bits
+      683 cells
+        9   $add
+       15   $check
+       37   $dff
+       21   $eq
+        6   $ge
+        1   $le
+       15   $logic_and
+        8   $logic_not
+        6   $logic_or
+      244   $mux
+        1   $ne
+      159   $not
+        3   $pmux
+        2   $sub
+      156   $xor
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1672 loopback_top
+      927 $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+      683 reliable_link_rx
+
+        +----------Count including submodules.
+        | 
+     1714 wires
+    16951 wire bits
+      133 public wires
+     1817 public wire bits
+       37 ports
+      454 port bits
+        - memories
+        - memory bits
+        - processes
+     1672 cells
+       21   $add
+        6   $anyseq
+       29   $check
+       66   $dff
+       38   $eq
+        9   $ge
+        2   $le
+       30   $logic_and
+       14   $logic_not
+       10   $logic_or
+        4   $lt
+        2   $mem_v2
+      803   $mux
+        3   $ne
+      318   $not
+        2   $or
+       11   $pmux
+        1   $reduce_bool
+        1   $reduce_or
+        3   $shl
+        3   $sub
+      296   $xor
+        2 submodules
+        1   $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+        1   reliable_link_rx
+
+4.14. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100...
+Checking module loopback_top...
+Checking module reliable_link_rx...
+Found and reported 0 problems.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `loopback_top'. Setting top module to loopback_top.
+
+5.1. Analyzing design hierarchy..
+Top module:  \loopback_top
+Used module:     \reliable_link_rx
+Used module:     $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+
+5.2. Analyzing design hierarchy..
+Top module:  \loopback_top
+Used module:     \reliable_link_rx
+Used module:     $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100
+Removed 0 unused modules.
+Module $paramod\reliable_link_tx\TIMEOUT_CYCLES=s32'00000000000000000000000000000100 directly or indirectly contains formal properties -> setting "keep" attribute.
+Module loopback_top directly or indirectly contains formal properties -> setting "keep" attribute.
+Module reliable_link_rx directly or indirectly contains formal properties -> setting "keep" attribute.
+
+6. Executing jny backend.
+
+7. Executing RTLIL backend.
+Output filename: ../model/design.il
+
+Warnings: 2 unique messages, 3 total
+End of script. Logfile hash: 8f710f0bac, time: 1.53s, user: 1.47s, system: 0.03s, MEM: 50.23 MB peak
+Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+Time spent: 31% 4x read_verilog (0 sec), 14% 2x hierarchy (0 sec), ...

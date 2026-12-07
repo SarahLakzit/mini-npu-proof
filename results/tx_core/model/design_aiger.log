@@ -1,0 +1,916 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+
+-- Executing script file `design_aiger.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `reliable_link_tx'. Setting top module to reliable_link_tx.
+
+2.1. Analyzing design hierarchy..
+Top module:  \reliable_link_tx
+
+2.2. Analyzing design hierarchy..
+Top module:  \reliable_link_tx
+Removed 0 unused modules.
+Module reliable_link_tx directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing FLATTEN pass (flatten design).
+
+5. Executing SETUNDEF pass (replace undef values with defined constants).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reliable_link_tx.
+<suppressed ~644 debug messages>
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reliable_link_tx'.
+Computing hashes of 1262 cells of `\reliable_link_tx'.
+Finding duplicate cells in `\reliable_link_tx'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reliable_link_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/7 on $pmux $procmux$3854.
+    dead port 2/7 on $pmux $procmux$3854.
+    dead port 3/7 on $pmux $procmux$3854.
+    dead port 4/7 on $pmux $procmux$3854.
+    dead port 5/7 on $pmux $procmux$3854.
+    dead port 6/7 on $pmux $procmux$3854.
+    dead port 7/7 on $pmux $procmux$3854.
+Removed 7 multiplexer ports.
+<suppressed ~714 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reliable_link_tx.
+    Consolidated identical input bits for $mux cell $procmux$1536:
+      Old ports: A={ $33\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1440 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4261 [2] $33\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1440 [10:5] $auto$rtlil.cc:3197:Not$4261 [1] $33\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1440 [3:0] $auto$rtlil.cc:3197:Not$4261 [0] }, Y=$34\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1443 [12:0]
+      New ports: A={ $33\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1440 [11] $33\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1440 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5649 1'1 }, Y={ $34\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1443 [12] $34\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1443 [5] $34\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1443 [0] }
+      New connections: { $34\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1443 [11:6] $34\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1443 [4:1] } = { $33\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1440 [10:5] $33\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1440 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1546:
+      Old ports: A={ $32\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1437 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4259 [2] $32\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1437 [10:5] $auto$rtlil.cc:3197:Not$4259 [1] $32\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1437 [3:0] $auto$rtlil.cc:3197:Not$4259 [0] }, Y=$procmux$1546_Y [12:0]
+      New ports: A={ $32\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1437 [11] $32\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1437 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5645 1'1 }, Y={ $procmux$1546_Y [12] $procmux$1546_Y [5] $procmux$1546_Y [0] }
+      New connections: { $procmux$1546_Y [11:6] $procmux$1546_Y [4:1] } = { $32\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1437 [10:5] $32\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1437 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1556:
+      Old ports: A={ $31\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1434 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4257 [2] $31\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1434 [10:5] $auto$rtlil.cc:3197:Not$4257 [1] $31\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1434 [3:0] $auto$rtlil.cc:3197:Not$4257 [0] }, Y=$procmux$1556_Y [12:0]
+      New ports: A={ $31\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1434 [11] $31\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1434 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5641 1'1 }, Y={ $procmux$1556_Y [12] $procmux$1556_Y [5] $procmux$1556_Y [0] }
+      New connections: { $procmux$1556_Y [11:6] $procmux$1556_Y [4:1] } = { $31\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1434 [10:5] $31\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1434 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1566:
+      Old ports: A={ $30\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1431 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4255 [2] $30\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1431 [10:5] $auto$rtlil.cc:3197:Not$4255 [1] $30\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1431 [3:0] $auto$rtlil.cc:3197:Not$4255 [0] }, Y=$procmux$1566_Y [12:0]
+      New ports: A={ $30\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1431 [11] $30\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1431 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5637 1'1 }, Y={ $procmux$1566_Y [12] $procmux$1566_Y [5] $procmux$1566_Y [0] }
+      New connections: { $procmux$1566_Y [11:6] $procmux$1566_Y [4:1] } = { $30\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1431 [10:5] $30\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1431 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1576:
+      Old ports: A={ $29\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1428 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4253 [2] $29\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1428 [10:5] $auto$rtlil.cc:3197:Not$4253 [1] $29\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1428 [3:0] $auto$rtlil.cc:3197:Not$4253 [0] }, Y=$procmux$1576_Y [12:0]
+      New ports: A={ $29\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1428 [11] $29\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1428 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5633 1'1 }, Y={ $procmux$1576_Y [12] $procmux$1576_Y [5] $procmux$1576_Y [0] }
+      New connections: { $procmux$1576_Y [11:6] $procmux$1576_Y [4:1] } = { $29\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1428 [10:5] $29\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1428 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1586:
+      Old ports: A={ $28\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1425 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4251 [2] $28\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1425 [10:5] $auto$rtlil.cc:3197:Not$4251 [1] $28\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1425 [3:0] $auto$rtlil.cc:3197:Not$4251 [0] }, Y=$procmux$1586_Y [12:0]
+      New ports: A={ $28\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1425 [11] $28\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1425 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5629 1'1 }, Y={ $procmux$1586_Y [12] $procmux$1586_Y [5] $procmux$1586_Y [0] }
+      New connections: { $procmux$1586_Y [11:6] $procmux$1586_Y [4:1] } = { $28\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1425 [10:5] $28\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1425 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1596:
+      Old ports: A={ $27\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1422 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4249 [2] $27\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1422 [10:5] $auto$rtlil.cc:3197:Not$4249 [1] $27\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1422 [3:0] $auto$rtlil.cc:3197:Not$4249 [0] }, Y=$procmux$1596_Y [12:0]
+      New ports: A={ $27\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1422 [11] $27\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1422 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5625 1'1 }, Y={ $procmux$1596_Y [12] $procmux$1596_Y [5] $procmux$1596_Y [0] }
+      New connections: { $procmux$1596_Y [11:6] $procmux$1596_Y [4:1] } = { $27\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1422 [10:5] $27\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1422 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1606:
+      Old ports: A={ $26\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1419 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4247 [2] $26\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1419 [10:5] $auto$rtlil.cc:3197:Not$4247 [1] $26\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1419 [3:0] $auto$rtlil.cc:3197:Not$4247 [0] }, Y=$procmux$1606_Y [12:0]
+      New ports: A={ $26\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1419 [11] $26\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1419 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5621 1'1 }, Y={ $procmux$1606_Y [12] $procmux$1606_Y [5] $procmux$1606_Y [0] }
+      New connections: { $procmux$1606_Y [11:6] $procmux$1606_Y [4:1] } = { $26\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1419 [10:5] $26\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1419 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1616:
+      Old ports: A={ $25\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1416 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4245 [2] $25\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1416 [10:5] $auto$rtlil.cc:3197:Not$4245 [1] $25\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1416 [3:0] $auto$rtlil.cc:3197:Not$4245 [0] }, Y=$procmux$1616_Y [12:0]
+      New ports: A={ $25\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1416 [11] $25\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1416 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5617 1'1 }, Y={ $procmux$1616_Y [12] $procmux$1616_Y [5] $procmux$1616_Y [0] }
+      New connections: { $procmux$1616_Y [11:6] $procmux$1616_Y [4:1] } = { $25\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1416 [10:5] $25\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1416 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1626:
+      Old ports: A={ $24\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1413 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4243 [2] $24\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1413 [10:5] $auto$rtlil.cc:3197:Not$4243 [1] $24\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1413 [3:0] $auto$rtlil.cc:3197:Not$4243 [0] }, Y=$procmux$1626_Y [12:0]
+      New ports: A={ $24\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1413 [11] $24\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1413 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5613 1'1 }, Y={ $procmux$1626_Y [12] $procmux$1626_Y [5] $procmux$1626_Y [0] }
+      New connections: { $procmux$1626_Y [11:6] $procmux$1626_Y [4:1] } = { $24\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1413 [10:5] $24\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1413 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1636:
+      Old ports: A={ $23\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1410 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4241 [2] $23\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1410 [10:5] $auto$rtlil.cc:3197:Not$4241 [1] $23\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1410 [3:0] $auto$rtlil.cc:3197:Not$4241 [0] }, Y=$procmux$1636_Y [12:0]
+      New ports: A={ $23\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1410 [11] $23\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1410 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5609 1'1 }, Y={ $procmux$1636_Y [12] $procmux$1636_Y [5] $procmux$1636_Y [0] }
+      New connections: { $procmux$1636_Y [11:6] $procmux$1636_Y [4:1] } = { $23\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1410 [10:5] $23\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1410 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1646:
+      Old ports: A={ $22\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1407 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4239 [2] $22\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1407 [10:5] $auto$rtlil.cc:3197:Not$4239 [1] $22\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1407 [3:0] $auto$rtlil.cc:3197:Not$4239 [0] }, Y=$procmux$1646_Y [12:0]
+      New ports: A={ $22\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1407 [11] $22\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1407 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5605 1'1 }, Y={ $procmux$1646_Y [12] $procmux$1646_Y [5] $procmux$1646_Y [0] }
+      New connections: { $procmux$1646_Y [11:6] $procmux$1646_Y [4:1] } = { $22\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1407 [10:5] $22\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1407 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1656:
+      Old ports: A={ $21\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1404 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4237 [2] $21\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1404 [10:5] $auto$rtlil.cc:3197:Not$4237 [1] $21\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1404 [3:0] $auto$rtlil.cc:3197:Not$4237 [0] }, Y=$procmux$1656_Y [12:0]
+      New ports: A={ $21\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1404 [11] $21\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1404 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5601 1'1 }, Y={ $procmux$1656_Y [12] $procmux$1656_Y [5] $procmux$1656_Y [0] }
+      New connections: { $procmux$1656_Y [11:6] $procmux$1656_Y [4:1] } = { $21\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1404 [10:5] $21\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1404 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1666:
+      Old ports: A={ $20\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1401 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4235 [2] $20\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1401 [10:5] $auto$rtlil.cc:3197:Not$4235 [1] $20\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1401 [3:0] $auto$rtlil.cc:3197:Not$4235 [0] }, Y=$procmux$1666_Y [12:0]
+      New ports: A={ $20\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1401 [11] $20\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1401 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5597 1'1 }, Y={ $procmux$1666_Y [12] $procmux$1666_Y [5] $procmux$1666_Y [0] }
+      New connections: { $procmux$1666_Y [11:6] $procmux$1666_Y [4:1] } = { $20\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1401 [10:5] $20\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1401 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1676:
+      Old ports: A={ $19\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1398 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4233 [2] $19\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1398 [10:5] $auto$rtlil.cc:3197:Not$4233 [1] $19\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1398 [3:0] $auto$rtlil.cc:3197:Not$4233 [0] }, Y=$procmux$1676_Y [12:0]
+      New ports: A={ $19\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1398 [11] $19\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1398 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5593 1'1 }, Y={ $procmux$1676_Y [12] $procmux$1676_Y [5] $procmux$1676_Y [0] }
+      New connections: { $procmux$1676_Y [11:6] $procmux$1676_Y [4:1] } = { $19\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1398 [10:5] $19\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1398 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1686:
+      Old ports: A={ $18\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1395 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4231 [2] $18\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1395 [10:5] $auto$rtlil.cc:3197:Not$4231 [1] $18\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1395 [3:0] $auto$rtlil.cc:3197:Not$4231 [0] }, Y=$procmux$1686_Y [12:0]
+      New ports: A={ $18\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1395 [11] $18\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1395 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5589 1'1 }, Y={ $procmux$1686_Y [12] $procmux$1686_Y [5] $procmux$1686_Y [0] }
+      New connections: { $procmux$1686_Y [11:6] $procmux$1686_Y [4:1] } = { $18\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1395 [10:5] $18\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1395 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1696:
+      Old ports: A={ $17\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1392 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4229 [2] $17\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1392 [10:5] $auto$rtlil.cc:3197:Not$4229 [1] $17\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1392 [3:0] $auto$rtlil.cc:3197:Not$4229 [0] }, Y=$procmux$1696_Y [12:0]
+      New ports: A={ $17\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1392 [11] $17\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1392 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5585 1'1 }, Y={ $procmux$1696_Y [12] $procmux$1696_Y [5] $procmux$1696_Y [0] }
+      New connections: { $procmux$1696_Y [11:6] $procmux$1696_Y [4:1] } = { $17\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1392 [10:5] $17\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1392 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1706:
+      Old ports: A={ $16\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1389 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4227 [2] $16\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1389 [10:5] $auto$rtlil.cc:3197:Not$4227 [1] $16\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1389 [3:0] $auto$rtlil.cc:3197:Not$4227 [0] }, Y=$procmux$1706_Y [12:0]
+      New ports: A={ $16\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1389 [11] $16\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1389 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5581 1'1 }, Y={ $procmux$1706_Y [12] $procmux$1706_Y [5] $procmux$1706_Y [0] }
+      New connections: { $procmux$1706_Y [11:6] $procmux$1706_Y [4:1] } = { $16\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1389 [10:5] $16\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1389 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1716:
+      Old ports: A={ $15\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1386 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4225 [2] $15\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1386 [10:5] $auto$rtlil.cc:3197:Not$4225 [1] $15\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1386 [3:0] $auto$rtlil.cc:3197:Not$4225 [0] }, Y=$procmux$1716_Y [12:0]
+      New ports: A={ $15\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1386 [11] $15\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1386 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5577 1'1 }, Y={ $procmux$1716_Y [12] $procmux$1716_Y [5] $procmux$1716_Y [0] }
+      New connections: { $procmux$1716_Y [11:6] $procmux$1716_Y [4:1] } = { $15\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1386 [10:5] $15\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1386 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1726:
+      Old ports: A={ $14\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1383 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4223 [2] $14\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1383 [10:5] $auto$rtlil.cc:3197:Not$4223 [1] $14\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1383 [3:0] $auto$rtlil.cc:3197:Not$4223 [0] }, Y=$procmux$1726_Y [12:0]
+      New ports: A={ $14\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1383 [11] $14\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1383 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5573 1'1 }, Y={ $procmux$1726_Y [12] $procmux$1726_Y [5] $procmux$1726_Y [0] }
+      New connections: { $procmux$1726_Y [11:6] $procmux$1726_Y [4:1] } = { $14\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1383 [10:5] $14\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1383 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1736:
+      Old ports: A={ $13\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1380 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4221 [2] $13\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1380 [10:5] $auto$rtlil.cc:3197:Not$4221 [1] $13\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1380 [3:0] $auto$rtlil.cc:3197:Not$4221 [0] }, Y=$procmux$1736_Y [12:0]
+      New ports: A={ $13\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1380 [11] $13\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1380 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5569 1'1 }, Y={ $procmux$1736_Y [12] $procmux$1736_Y [5] $procmux$1736_Y [0] }
+      New connections: { $procmux$1736_Y [11:6] $procmux$1736_Y [4:1] } = { $13\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1380 [10:5] $13\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1380 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1746:
+      Old ports: A={ $12\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1377 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4219 [2] $12\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1377 [10:5] $auto$rtlil.cc:3197:Not$4219 [1] $12\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1377 [3:0] $auto$rtlil.cc:3197:Not$4219 [0] }, Y=$procmux$1746_Y [12:0]
+      New ports: A={ $12\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1377 [11] $12\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1377 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5565 1'1 }, Y={ $procmux$1746_Y [12] $procmux$1746_Y [5] $procmux$1746_Y [0] }
+      New connections: { $procmux$1746_Y [11:6] $procmux$1746_Y [4:1] } = { $12\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1377 [10:5] $12\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1377 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1756:
+      Old ports: A={ $11\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1374 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4217 [2] $11\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1374 [10:5] $auto$rtlil.cc:3197:Not$4217 [1] $11\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1374 [3:0] $auto$rtlil.cc:3197:Not$4217 [0] }, Y=$procmux$1756_Y [12:0]
+      New ports: A={ $11\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1374 [11] $11\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1374 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5561 1'1 }, Y={ $procmux$1756_Y [12] $procmux$1756_Y [5] $procmux$1756_Y [0] }
+      New connections: { $procmux$1756_Y [11:6] $procmux$1756_Y [4:1] } = { $11\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1374 [10:5] $11\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1374 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1766:
+      Old ports: A={ $10\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1371 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4215 [2] $10\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1371 [10:5] $auto$rtlil.cc:3197:Not$4215 [1] $10\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1371 [3:0] $auto$rtlil.cc:3197:Not$4215 [0] }, Y=$procmux$1766_Y [12:0]
+      New ports: A={ $10\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1371 [11] $10\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1371 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5557 1'1 }, Y={ $procmux$1766_Y [12] $procmux$1766_Y [5] $procmux$1766_Y [0] }
+      New connections: { $procmux$1766_Y [11:6] $procmux$1766_Y [4:1] } = { $10\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1371 [10:5] $10\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1371 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1776:
+      Old ports: A={ $9\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1368 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4213 [2] $9\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1368 [10:5] $auto$rtlil.cc:3197:Not$4213 [1] $9\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1368 [3:0] $auto$rtlil.cc:3197:Not$4213 [0] }, Y=$procmux$1776_Y [12:0]
+      New ports: A={ $9\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1368 [11] $9\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1368 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5553 1'1 }, Y={ $procmux$1776_Y [12] $procmux$1776_Y [5] $procmux$1776_Y [0] }
+      New connections: { $procmux$1776_Y [11:6] $procmux$1776_Y [4:1] } = { $9\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1368 [10:5] $9\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1368 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1786:
+      Old ports: A={ $8\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1365 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4211 [2] $8\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1365 [10:5] $auto$rtlil.cc:3197:Not$4211 [1] $8\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1365 [3:0] $auto$rtlil.cc:3197:Not$4211 [0] }, Y=$procmux$1786_Y [12:0]
+      New ports: A={ $8\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1365 [11] $8\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1365 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5549 1'1 }, Y={ $procmux$1786_Y [12] $procmux$1786_Y [5] $procmux$1786_Y [0] }
+      New connections: { $procmux$1786_Y [11:6] $procmux$1786_Y [4:1] } = { $8\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1365 [10:5] $8\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1365 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1796:
+      Old ports: A={ $7\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1362 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4209 [2] $7\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1362 [10:5] $auto$rtlil.cc:3197:Not$4209 [1] $7\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1362 [3:0] $auto$rtlil.cc:3197:Not$4209 [0] }, Y=$procmux$1796_Y [12:0]
+      New ports: A={ $7\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1362 [11] $7\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1362 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5545 1'1 }, Y={ $procmux$1796_Y [12] $procmux$1796_Y [5] $procmux$1796_Y [0] }
+      New connections: { $procmux$1796_Y [11:6] $procmux$1796_Y [4:1] } = { $7\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1362 [10:5] $7\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1362 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1806:
+      Old ports: A={ $6\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1359 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4207 [2] $6\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1359 [10:5] $auto$rtlil.cc:3197:Not$4207 [1] $6\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1359 [3:0] $auto$rtlil.cc:3197:Not$4207 [0] }, Y=$procmux$1806_Y [12:0]
+      New ports: A={ $6\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1359 [11] $6\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1359 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5541 1'1 }, Y={ $procmux$1806_Y [12] $procmux$1806_Y [5] $procmux$1806_Y [0] }
+      New connections: { $procmux$1806_Y [11:6] $procmux$1806_Y [4:1] } = { $6\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1359 [10:5] $6\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1359 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1816:
+      Old ports: A={ $5\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1356 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4205 [2] $5\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1356 [10:5] $auto$rtlil.cc:3197:Not$4205 [1] $5\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1356 [3:0] $auto$rtlil.cc:3197:Not$4205 [0] }, Y=$procmux$1816_Y [12:0]
+      New ports: A={ $5\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1356 [11] $5\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1356 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5537 1'1 }, Y={ $procmux$1816_Y [12] $procmux$1816_Y [5] $procmux$1816_Y [0] }
+      New connections: { $procmux$1816_Y [11:6] $procmux$1816_Y [4:1] } = { $5\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1356 [10:5] $5\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1356 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1826:
+      Old ports: A={ $4\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1353 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4203 [2] $4\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1353 [10:5] $auto$rtlil.cc:3197:Not$4203 [1] $4\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1353 [3:0] $auto$rtlil.cc:3197:Not$4203 [0] }, Y=$procmux$1826_Y [12:0]
+      New ports: A={ $4\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1353 [11] $4\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1353 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5533 1'1 }, Y={ $procmux$1826_Y [12] $procmux$1826_Y [5] $procmux$1826_Y [0] }
+      New connections: { $procmux$1826_Y [11:6] $procmux$1826_Y [4:1] } = { $4\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1353 [10:5] $4\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1353 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1836:
+      Old ports: A={ $3\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1350 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4201 [2] $3\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1350 [10:5] $auto$rtlil.cc:3197:Not$4201 [1] $3\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1350 [3:0] $auto$rtlil.cc:3197:Not$4201 [0] }, Y=$procmux$1836_Y [12:0]
+      New ports: A={ $3\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1350 [11] $3\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1350 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5529 1'1 }, Y={ $procmux$1836_Y [12] $procmux$1836_Y [5] $procmux$1836_Y [0] }
+      New connections: { $procmux$1836_Y [11:6] $procmux$1836_Y [4:1] } = { $3\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1350 [10:5] $3\crc16_update$func$reliable_link_tx.sv:92$766.crc[15:0]$1350 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1846:
+      Old ports: A={ $34\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1347 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4199 [2] $34\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1347 [10:5] $auto$rtlil.cc:3197:Not$4199 [1] $34\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1347 [3:0] $auto$rtlil.cc:3197:Not$4199 [0] }, Y=$procmux$1846_Y [12:0]
+      New ports: A={ $34\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1347 [11] $34\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1347 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5525 1'1 }, Y={ $procmux$1846_Y [12] $procmux$1846_Y [5] $procmux$1846_Y [0] }
+      New connections: { $procmux$1846_Y [11:6] $procmux$1846_Y [4:1] } = { $34\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1347 [10:5] $34\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1347 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1856:
+      Old ports: A={ $33\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1344 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4197 [2] $33\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1344 [10:5] $auto$rtlil.cc:3197:Not$4197 [1] $33\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1344 [3:0] $auto$rtlil.cc:3197:Not$4197 [0] }, Y=$procmux$1856_Y [12:0]
+      New ports: A={ $33\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1344 [11] $33\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1344 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5521 1'1 }, Y={ $procmux$1856_Y [12] $procmux$1856_Y [5] $procmux$1856_Y [0] }
+      New connections: { $procmux$1856_Y [11:6] $procmux$1856_Y [4:1] } = { $33\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1344 [10:5] $33\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1344 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1866:
+      Old ports: A={ $32\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1341 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4195 [2] $32\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1341 [10:5] $auto$rtlil.cc:3197:Not$4195 [1] $32\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1341 [3:0] $auto$rtlil.cc:3197:Not$4195 [0] }, Y=$procmux$1866_Y [12:0]
+      New ports: A={ $32\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1341 [11] $32\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1341 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5517 1'1 }, Y={ $procmux$1866_Y [12] $procmux$1866_Y [5] $procmux$1866_Y [0] }
+      New connections: { $procmux$1866_Y [11:6] $procmux$1866_Y [4:1] } = { $32\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1341 [10:5] $32\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1341 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1876:
+      Old ports: A={ $31\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1338 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4193 [2] $31\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1338 [10:5] $auto$rtlil.cc:3197:Not$4193 [1] $31\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1338 [3:0] $auto$rtlil.cc:3197:Not$4193 [0] }, Y=$procmux$1876_Y [12:0]
+      New ports: A={ $31\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1338 [11] $31\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1338 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5513 1'1 }, Y={ $procmux$1876_Y [12] $procmux$1876_Y [5] $procmux$1876_Y [0] }
+      New connections: { $procmux$1876_Y [11:6] $procmux$1876_Y [4:1] } = { $31\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1338 [10:5] $31\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1338 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1886:
+      Old ports: A={ $30\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1335 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4191 [2] $30\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1335 [10:5] $auto$rtlil.cc:3197:Not$4191 [1] $30\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1335 [3:0] $auto$rtlil.cc:3197:Not$4191 [0] }, Y=$procmux$1886_Y [12:0]
+      New ports: A={ $30\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1335 [11] $30\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1335 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5509 1'1 }, Y={ $procmux$1886_Y [12] $procmux$1886_Y [5] $procmux$1886_Y [0] }
+      New connections: { $procmux$1886_Y [11:6] $procmux$1886_Y [4:1] } = { $30\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1335 [10:5] $30\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1335 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1896:
+      Old ports: A={ $29\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1332 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4189 [2] $29\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1332 [10:5] $auto$rtlil.cc:3197:Not$4189 [1] $29\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1332 [3:0] $auto$rtlil.cc:3197:Not$4189 [0] }, Y=$procmux$1896_Y [12:0]
+      New ports: A={ $29\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1332 [11] $29\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1332 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5505 1'1 }, Y={ $procmux$1896_Y [12] $procmux$1896_Y [5] $procmux$1896_Y [0] }
+      New connections: { $procmux$1896_Y [11:6] $procmux$1896_Y [4:1] } = { $29\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1332 [10:5] $29\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1332 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1906:
+      Old ports: A={ $28\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1329 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4187 [2] $28\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1329 [10:5] $auto$rtlil.cc:3197:Not$4187 [1] $28\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1329 [3:0] $auto$rtlil.cc:3197:Not$4187 [0] }, Y=$procmux$1906_Y [12:0]
+      New ports: A={ $28\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1329 [11] $28\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1329 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5501 1'1 }, Y={ $procmux$1906_Y [12] $procmux$1906_Y [5] $procmux$1906_Y [0] }
+      New connections: { $procmux$1906_Y [11:6] $procmux$1906_Y [4:1] } = { $28\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1329 [10:5] $28\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1329 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1916:
+      Old ports: A={ $27\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1326 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4185 [2] $27\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1326 [10:5] $auto$rtlil.cc:3197:Not$4185 [1] $27\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1326 [3:0] $auto$rtlil.cc:3197:Not$4185 [0] }, Y=$procmux$1916_Y [12:0]
+      New ports: A={ $27\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1326 [11] $27\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1326 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5497 1'1 }, Y={ $procmux$1916_Y [12] $procmux$1916_Y [5] $procmux$1916_Y [0] }
+      New connections: { $procmux$1916_Y [11:6] $procmux$1916_Y [4:1] } = { $27\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1326 [10:5] $27\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1326 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1926:
+      Old ports: A={ $26\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1323 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4183 [2] $26\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1323 [10:5] $auto$rtlil.cc:3197:Not$4183 [1] $26\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1323 [3:0] $auto$rtlil.cc:3197:Not$4183 [0] }, Y=$procmux$1926_Y [12:0]
+      New ports: A={ $26\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1323 [11] $26\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1323 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5493 1'1 }, Y={ $procmux$1926_Y [12] $procmux$1926_Y [5] $procmux$1926_Y [0] }
+      New connections: { $procmux$1926_Y [11:6] $procmux$1926_Y [4:1] } = { $26\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1323 [10:5] $26\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1323 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1936:
+      Old ports: A={ $25\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1320 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4181 [2] $25\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1320 [10:5] $auto$rtlil.cc:3197:Not$4181 [1] $25\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1320 [3:0] $auto$rtlil.cc:3197:Not$4181 [0] }, Y=$procmux$1936_Y [12:0]
+      New ports: A={ $25\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1320 [11] $25\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1320 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5489 1'1 }, Y={ $procmux$1936_Y [12] $procmux$1936_Y [5] $procmux$1936_Y [0] }
+      New connections: { $procmux$1936_Y [11:6] $procmux$1936_Y [4:1] } = { $25\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1320 [10:5] $25\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1320 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1946:
+      Old ports: A={ $24\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1317 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4179 [2] $24\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1317 [10:5] $auto$rtlil.cc:3197:Not$4179 [1] $24\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1317 [3:0] $auto$rtlil.cc:3197:Not$4179 [0] }, Y=$procmux$1946_Y [12:0]
+      New ports: A={ $24\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1317 [11] $24\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1317 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5485 1'1 }, Y={ $procmux$1946_Y [12] $procmux$1946_Y [5] $procmux$1946_Y [0] }
+      New connections: { $procmux$1946_Y [11:6] $procmux$1946_Y [4:1] } = { $24\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1317 [10:5] $24\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1317 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1956:
+      Old ports: A={ $23\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1314 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4177 [2] $23\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1314 [10:5] $auto$rtlil.cc:3197:Not$4177 [1] $23\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1314 [3:0] $auto$rtlil.cc:3197:Not$4177 [0] }, Y=$procmux$1956_Y [12:0]
+      New ports: A={ $23\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1314 [11] $23\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1314 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5481 1'1 }, Y={ $procmux$1956_Y [12] $procmux$1956_Y [5] $procmux$1956_Y [0] }
+      New connections: { $procmux$1956_Y [11:6] $procmux$1956_Y [4:1] } = { $23\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1314 [10:5] $23\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1314 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1966:
+      Old ports: A={ $22\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1311 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4175 [2] $22\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1311 [10:5] $auto$rtlil.cc:3197:Not$4175 [1] $22\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1311 [3:0] $auto$rtlil.cc:3197:Not$4175 [0] }, Y=$procmux$1966_Y [12:0]
+      New ports: A={ $22\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1311 [11] $22\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1311 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5477 1'1 }, Y={ $procmux$1966_Y [12] $procmux$1966_Y [5] $procmux$1966_Y [0] }
+      New connections: { $procmux$1966_Y [11:6] $procmux$1966_Y [4:1] } = { $22\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1311 [10:5] $22\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1311 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1976:
+      Old ports: A={ $21\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1308 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4173 [2] $21\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1308 [10:5] $auto$rtlil.cc:3197:Not$4173 [1] $21\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1308 [3:0] $auto$rtlil.cc:3197:Not$4173 [0] }, Y=$procmux$1976_Y [12:0]
+      New ports: A={ $21\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1308 [11] $21\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1308 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5473 1'1 }, Y={ $procmux$1976_Y [12] $procmux$1976_Y [5] $procmux$1976_Y [0] }
+      New connections: { $procmux$1976_Y [11:6] $procmux$1976_Y [4:1] } = { $21\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1308 [10:5] $21\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1308 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1986:
+      Old ports: A={ $20\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1305 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4171 [2] $20\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1305 [10:5] $auto$rtlil.cc:3197:Not$4171 [1] $20\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1305 [3:0] $auto$rtlil.cc:3197:Not$4171 [0] }, Y=$procmux$1986_Y [12:0]
+      New ports: A={ $20\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1305 [11] $20\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1305 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5469 1'1 }, Y={ $procmux$1986_Y [12] $procmux$1986_Y [5] $procmux$1986_Y [0] }
+      New connections: { $procmux$1986_Y [11:6] $procmux$1986_Y [4:1] } = { $20\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1305 [10:5] $20\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1305 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$1996:
+      Old ports: A={ $19\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1302 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4169 [2] $19\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1302 [10:5] $auto$rtlil.cc:3197:Not$4169 [1] $19\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1302 [3:0] $auto$rtlil.cc:3197:Not$4169 [0] }, Y=$procmux$1996_Y [12:0]
+      New ports: A={ $19\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1302 [11] $19\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1302 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5465 1'1 }, Y={ $procmux$1996_Y [12] $procmux$1996_Y [5] $procmux$1996_Y [0] }
+      New connections: { $procmux$1996_Y [11:6] $procmux$1996_Y [4:1] } = { $19\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1302 [10:5] $19\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1302 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2006:
+      Old ports: A={ $18\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1299 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4167 [2] $18\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1299 [10:5] $auto$rtlil.cc:3197:Not$4167 [1] $18\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1299 [3:0] $auto$rtlil.cc:3197:Not$4167 [0] }, Y=$procmux$2006_Y [12:0]
+      New ports: A={ $18\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1299 [11] $18\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1299 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5461 1'1 }, Y={ $procmux$2006_Y [12] $procmux$2006_Y [5] $procmux$2006_Y [0] }
+      New connections: { $procmux$2006_Y [11:6] $procmux$2006_Y [4:1] } = { $18\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1299 [10:5] $18\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1299 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2016:
+      Old ports: A={ $17\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1296 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4165 [2] $17\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1296 [10:5] $auto$rtlil.cc:3197:Not$4165 [1] $17\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1296 [3:0] $auto$rtlil.cc:3197:Not$4165 [0] }, Y=$procmux$2016_Y [12:0]
+      New ports: A={ $17\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1296 [11] $17\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1296 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5457 1'1 }, Y={ $procmux$2016_Y [12] $procmux$2016_Y [5] $procmux$2016_Y [0] }
+      New connections: { $procmux$2016_Y [11:6] $procmux$2016_Y [4:1] } = { $17\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1296 [10:5] $17\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1296 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2026:
+      Old ports: A={ $16\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1293 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4163 [2] $16\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1293 [10:5] $auto$rtlil.cc:3197:Not$4163 [1] $16\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1293 [3:0] $auto$rtlil.cc:3197:Not$4163 [0] }, Y=$procmux$2026_Y [12:0]
+      New ports: A={ $16\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1293 [11] $16\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1293 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5453 1'1 }, Y={ $procmux$2026_Y [12] $procmux$2026_Y [5] $procmux$2026_Y [0] }
+      New connections: { $procmux$2026_Y [11:6] $procmux$2026_Y [4:1] } = { $16\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1293 [10:5] $16\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1293 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2036:
+      Old ports: A={ $15\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1290 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4161 [2] $15\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1290 [10:5] $auto$rtlil.cc:3197:Not$4161 [1] $15\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1290 [3:0] $auto$rtlil.cc:3197:Not$4161 [0] }, Y=$procmux$2036_Y [12:0]
+      New ports: A={ $15\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1290 [11] $15\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1290 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5449 1'1 }, Y={ $procmux$2036_Y [12] $procmux$2036_Y [5] $procmux$2036_Y [0] }
+      New connections: { $procmux$2036_Y [11:6] $procmux$2036_Y [4:1] } = { $15\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1290 [10:5] $15\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1290 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2046:
+      Old ports: A={ $14\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1287 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4159 [2] $14\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1287 [10:5] $auto$rtlil.cc:3197:Not$4159 [1] $14\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1287 [3:0] $auto$rtlil.cc:3197:Not$4159 [0] }, Y=$procmux$2046_Y [12:0]
+      New ports: A={ $14\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1287 [11] $14\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1287 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5445 1'1 }, Y={ $procmux$2046_Y [12] $procmux$2046_Y [5] $procmux$2046_Y [0] }
+      New connections: { $procmux$2046_Y [11:6] $procmux$2046_Y [4:1] } = { $14\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1287 [10:5] $14\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1287 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2056:
+      Old ports: A={ $13\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1284 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4157 [2] $13\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1284 [10:5] $auto$rtlil.cc:3197:Not$4157 [1] $13\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1284 [3:0] $auto$rtlil.cc:3197:Not$4157 [0] }, Y=$procmux$2056_Y [12:0]
+      New ports: A={ $13\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1284 [11] $13\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1284 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5441 1'1 }, Y={ $procmux$2056_Y [12] $procmux$2056_Y [5] $procmux$2056_Y [0] }
+      New connections: { $procmux$2056_Y [11:6] $procmux$2056_Y [4:1] } = { $13\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1284 [10:5] $13\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1284 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2066:
+      Old ports: A={ $12\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1281 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4155 [2] $12\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1281 [10:5] $auto$rtlil.cc:3197:Not$4155 [1] $12\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1281 [3:0] $auto$rtlil.cc:3197:Not$4155 [0] }, Y=$procmux$2066_Y [12:0]
+      New ports: A={ $12\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1281 [11] $12\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1281 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5437 1'1 }, Y={ $procmux$2066_Y [12] $procmux$2066_Y [5] $procmux$2066_Y [0] }
+      New connections: { $procmux$2066_Y [11:6] $procmux$2066_Y [4:1] } = { $12\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1281 [10:5] $12\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1281 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2076:
+      Old ports: A={ $11\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1278 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4153 [2] $11\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1278 [10:5] $auto$rtlil.cc:3197:Not$4153 [1] $11\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1278 [3:0] $auto$rtlil.cc:3197:Not$4153 [0] }, Y=$procmux$2076_Y [12:0]
+      New ports: A={ $11\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1278 [11] $11\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1278 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5433 1'1 }, Y={ $procmux$2076_Y [12] $procmux$2076_Y [5] $procmux$2076_Y [0] }
+      New connections: { $procmux$2076_Y [11:6] $procmux$2076_Y [4:1] } = { $11\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1278 [10:5] $11\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1278 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2086:
+      Old ports: A={ $10\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1275 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4151 [2] $10\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1275 [10:5] $auto$rtlil.cc:3197:Not$4151 [1] $10\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1275 [3:0] $auto$rtlil.cc:3197:Not$4151 [0] }, Y=$procmux$2086_Y [12:0]
+      New ports: A={ $10\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1275 [11] $10\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1275 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5429 1'1 }, Y={ $procmux$2086_Y [12] $procmux$2086_Y [5] $procmux$2086_Y [0] }
+      New connections: { $procmux$2086_Y [11:6] $procmux$2086_Y [4:1] } = { $10\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1275 [10:5] $10\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1275 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2096:
+      Old ports: A={ $9\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1272 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4149 [2] $9\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1272 [10:5] $auto$rtlil.cc:3197:Not$4149 [1] $9\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1272 [3:0] $auto$rtlil.cc:3197:Not$4149 [0] }, Y=$procmux$2096_Y [12:0]
+      New ports: A={ $9\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1272 [11] $9\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1272 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5425 1'1 }, Y={ $procmux$2096_Y [12] $procmux$2096_Y [5] $procmux$2096_Y [0] }
+      New connections: { $procmux$2096_Y [11:6] $procmux$2096_Y [4:1] } = { $9\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1272 [10:5] $9\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1272 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2106:
+      Old ports: A={ $8\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1269 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4147 [2] $8\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1269 [10:5] $auto$rtlil.cc:3197:Not$4147 [1] $8\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1269 [3:0] $auto$rtlil.cc:3197:Not$4147 [0] }, Y=$procmux$2106_Y [12:0]
+      New ports: A={ $8\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1269 [11] $8\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1269 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5421 1'1 }, Y={ $procmux$2106_Y [12] $procmux$2106_Y [5] $procmux$2106_Y [0] }
+      New connections: { $procmux$2106_Y [11:6] $procmux$2106_Y [4:1] } = { $8\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1269 [10:5] $8\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1269 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2116:
+      Old ports: A={ $7\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1266 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4145 [2] $7\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1266 [10:5] $auto$rtlil.cc:3197:Not$4145 [1] $7\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1266 [3:0] $auto$rtlil.cc:3197:Not$4145 [0] }, Y=$procmux$2116_Y [12:0]
+      New ports: A={ $7\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1266 [11] $7\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1266 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5417 1'1 }, Y={ $procmux$2116_Y [12] $procmux$2116_Y [5] $procmux$2116_Y [0] }
+      New connections: { $procmux$2116_Y [11:6] $procmux$2116_Y [4:1] } = { $7\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1266 [10:5] $7\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1266 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2126:
+      Old ports: A={ $6\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1263 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4143 [2] $6\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1263 [10:5] $auto$rtlil.cc:3197:Not$4143 [1] $6\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1263 [3:0] $auto$rtlil.cc:3197:Not$4143 [0] }, Y=$procmux$2126_Y [12:0]
+      New ports: A={ $6\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1263 [11] $6\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1263 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5413 1'1 }, Y={ $procmux$2126_Y [12] $procmux$2126_Y [5] $procmux$2126_Y [0] }
+      New connections: { $procmux$2126_Y [11:6] $procmux$2126_Y [4:1] } = { $6\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1263 [10:5] $6\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1263 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2136:
+      Old ports: A={ $5\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1260 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4141 [2] $5\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1260 [10:5] $auto$rtlil.cc:3197:Not$4141 [1] $5\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1260 [3:0] $auto$rtlil.cc:3197:Not$4141 [0] }, Y=$procmux$2136_Y [12:0]
+      New ports: A={ $5\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1260 [11] $5\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1260 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5409 1'1 }, Y={ $procmux$2136_Y [12] $procmux$2136_Y [5] $procmux$2136_Y [0] }
+      New connections: { $procmux$2136_Y [11:6] $procmux$2136_Y [4:1] } = { $5\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1260 [10:5] $5\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1260 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2146:
+      Old ports: A={ $4\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1257 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4139 [2] $4\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1257 [10:5] $auto$rtlil.cc:3197:Not$4139 [1] $4\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1257 [3:0] $auto$rtlil.cc:3197:Not$4139 [0] }, Y=$procmux$2146_Y [12:0]
+      New ports: A={ $4\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1257 [11] $4\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1257 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5405 1'1 }, Y={ $procmux$2146_Y [12] $procmux$2146_Y [5] $procmux$2146_Y [0] }
+      New connections: { $procmux$2146_Y [11:6] $procmux$2146_Y [4:1] } = { $4\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1257 [10:5] $4\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1257 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2156:
+      Old ports: A={ $3\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1254 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4137 [2] $3\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1254 [10:5] $auto$rtlil.cc:3197:Not$4137 [1] $3\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1254 [3:0] $auto$rtlil.cc:3197:Not$4137 [0] }, Y=$procmux$2156_Y [12:0]
+      New ports: A={ $3\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1254 [11] $3\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1254 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5401 1'1 }, Y={ $procmux$2156_Y [12] $procmux$2156_Y [5] $procmux$2156_Y [0] }
+      New connections: { $procmux$2156_Y [11:6] $procmux$2156_Y [4:1] } = { $3\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1254 [10:5] $3\crc16_update$func$reliable_link_tx.sv:91$765.crc[15:0]$1254 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2166:
+      Old ports: A={ $34\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1251 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4135 [2] $34\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1251 [10:5] $auto$rtlil.cc:3197:Not$4135 [1] $34\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1251 [3:0] $auto$rtlil.cc:3197:Not$4135 [0] }, Y=$procmux$2166_Y [12:0]
+      New ports: A={ $34\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1251 [11] $34\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1251 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5397 1'1 }, Y={ $procmux$2166_Y [12] $procmux$2166_Y [5] $procmux$2166_Y [0] }
+      New connections: { $procmux$2166_Y [11:6] $procmux$2166_Y [4:1] } = { $34\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1251 [10:5] $34\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1251 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2176:
+      Old ports: A={ $33\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1248 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4133 [2] $33\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1248 [10:5] $auto$rtlil.cc:3197:Not$4133 [1] $33\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1248 [3:0] $auto$rtlil.cc:3197:Not$4133 [0] }, Y=$procmux$2176_Y [12:0]
+      New ports: A={ $33\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1248 [11] $33\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1248 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5393 1'1 }, Y={ $procmux$2176_Y [12] $procmux$2176_Y [5] $procmux$2176_Y [0] }
+      New connections: { $procmux$2176_Y [11:6] $procmux$2176_Y [4:1] } = { $33\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1248 [10:5] $33\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1248 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2186:
+      Old ports: A={ $32\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1245 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4131 [2] $32\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1245 [10:5] $auto$rtlil.cc:3197:Not$4131 [1] $32\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1245 [3:0] $auto$rtlil.cc:3197:Not$4131 [0] }, Y=$procmux$2186_Y [12:0]
+      New ports: A={ $32\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1245 [11] $32\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1245 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5389 1'1 }, Y={ $procmux$2186_Y [12] $procmux$2186_Y [5] $procmux$2186_Y [0] }
+      New connections: { $procmux$2186_Y [11:6] $procmux$2186_Y [4:1] } = { $32\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1245 [10:5] $32\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1245 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2196:
+      Old ports: A={ $31\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1242 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4129 [2] $31\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1242 [10:5] $auto$rtlil.cc:3197:Not$4129 [1] $31\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1242 [3:0] $auto$rtlil.cc:3197:Not$4129 [0] }, Y=$procmux$2196_Y [12:0]
+      New ports: A={ $31\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1242 [11] $31\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1242 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5385 1'1 }, Y={ $procmux$2196_Y [12] $procmux$2196_Y [5] $procmux$2196_Y [0] }
+      New connections: { $procmux$2196_Y [11:6] $procmux$2196_Y [4:1] } = { $31\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1242 [10:5] $31\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1242 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2206:
+      Old ports: A={ $30\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1239 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4127 [2] $30\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1239 [10:5] $auto$rtlil.cc:3197:Not$4127 [1] $30\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1239 [3:0] $auto$rtlil.cc:3197:Not$4127 [0] }, Y=$procmux$2206_Y [12:0]
+      New ports: A={ $30\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1239 [11] $30\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1239 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5381 1'1 }, Y={ $procmux$2206_Y [12] $procmux$2206_Y [5] $procmux$2206_Y [0] }
+      New connections: { $procmux$2206_Y [11:6] $procmux$2206_Y [4:1] } = { $30\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1239 [10:5] $30\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1239 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2216:
+      Old ports: A={ $29\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1236 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4125 [2] $29\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1236 [10:5] $auto$rtlil.cc:3197:Not$4125 [1] $29\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1236 [3:0] $auto$rtlil.cc:3197:Not$4125 [0] }, Y=$procmux$2216_Y [12:0]
+      New ports: A={ $29\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1236 [11] $29\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1236 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5377 1'1 }, Y={ $procmux$2216_Y [12] $procmux$2216_Y [5] $procmux$2216_Y [0] }
+      New connections: { $procmux$2216_Y [11:6] $procmux$2216_Y [4:1] } = { $29\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1236 [10:5] $29\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1236 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2226:
+      Old ports: A={ $28\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1233 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4123 [2] $28\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1233 [10:5] $auto$rtlil.cc:3197:Not$4123 [1] $28\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1233 [3:0] $auto$rtlil.cc:3197:Not$4123 [0] }, Y=$procmux$2226_Y [12:0]
+      New ports: A={ $28\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1233 [11] $28\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1233 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5373 1'1 }, Y={ $procmux$2226_Y [12] $procmux$2226_Y [5] $procmux$2226_Y [0] }
+      New connections: { $procmux$2226_Y [11:6] $procmux$2226_Y [4:1] } = { $28\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1233 [10:5] $28\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1233 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2236:
+      Old ports: A={ $27\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1230 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4121 [2] $27\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1230 [10:5] $auto$rtlil.cc:3197:Not$4121 [1] $27\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1230 [3:0] $auto$rtlil.cc:3197:Not$4121 [0] }, Y=$procmux$2236_Y [12:0]
+      New ports: A={ $27\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1230 [11] $27\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1230 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5369 1'1 }, Y={ $procmux$2236_Y [12] $procmux$2236_Y [5] $procmux$2236_Y [0] }
+      New connections: { $procmux$2236_Y [11:6] $procmux$2236_Y [4:1] } = { $27\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1230 [10:5] $27\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1230 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2246:
+      Old ports: A={ $26\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1227 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4119 [2] $26\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1227 [10:5] $auto$rtlil.cc:3197:Not$4119 [1] $26\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1227 [3:0] $auto$rtlil.cc:3197:Not$4119 [0] }, Y=$procmux$2246_Y [12:0]
+      New ports: A={ $26\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1227 [11] $26\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1227 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5365 1'1 }, Y={ $procmux$2246_Y [12] $procmux$2246_Y [5] $procmux$2246_Y [0] }
+      New connections: { $procmux$2246_Y [11:6] $procmux$2246_Y [4:1] } = { $26\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1227 [10:5] $26\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1227 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2256:
+      Old ports: A={ $25\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1224 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4117 [2] $25\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1224 [10:5] $auto$rtlil.cc:3197:Not$4117 [1] $25\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1224 [3:0] $auto$rtlil.cc:3197:Not$4117 [0] }, Y=$procmux$2256_Y [12:0]
+      New ports: A={ $25\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1224 [11] $25\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1224 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5361 1'1 }, Y={ $procmux$2256_Y [12] $procmux$2256_Y [5] $procmux$2256_Y [0] }
+      New connections: { $procmux$2256_Y [11:6] $procmux$2256_Y [4:1] } = { $25\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1224 [10:5] $25\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1224 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2266:
+      Old ports: A={ $24\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1221 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4115 [2] $24\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1221 [10:5] $auto$rtlil.cc:3197:Not$4115 [1] $24\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1221 [3:0] $auto$rtlil.cc:3197:Not$4115 [0] }, Y=$procmux$2266_Y [12:0]
+      New ports: A={ $24\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1221 [11] $24\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1221 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5357 1'1 }, Y={ $procmux$2266_Y [12] $procmux$2266_Y [5] $procmux$2266_Y [0] }
+      New connections: { $procmux$2266_Y [11:6] $procmux$2266_Y [4:1] } = { $24\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1221 [10:5] $24\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1221 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2276:
+      Old ports: A={ $23\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1218 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4113 [2] $23\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1218 [10:5] $auto$rtlil.cc:3197:Not$4113 [1] $23\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1218 [3:0] $auto$rtlil.cc:3197:Not$4113 [0] }, Y=$procmux$2276_Y [12:0]
+      New ports: A={ $23\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1218 [11] $23\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1218 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5353 1'1 }, Y={ $procmux$2276_Y [12] $procmux$2276_Y [5] $procmux$2276_Y [0] }
+      New connections: { $procmux$2276_Y [11:6] $procmux$2276_Y [4:1] } = { $23\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1218 [10:5] $23\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1218 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2286:
+      Old ports: A={ $22\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1215 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4111 [2] $22\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1215 [10:5] $auto$rtlil.cc:3197:Not$4111 [1] $22\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1215 [3:0] $auto$rtlil.cc:3197:Not$4111 [0] }, Y=$procmux$2286_Y [12:0]
+      New ports: A={ $22\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1215 [11] $22\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1215 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5349 1'1 }, Y={ $procmux$2286_Y [12] $procmux$2286_Y [5] $procmux$2286_Y [0] }
+      New connections: { $procmux$2286_Y [11:6] $procmux$2286_Y [4:1] } = { $22\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1215 [10:5] $22\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1215 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2296:
+      Old ports: A={ $21\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1212 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4109 [2] $21\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1212 [10:5] $auto$rtlil.cc:3197:Not$4109 [1] $21\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1212 [3:0] $auto$rtlil.cc:3197:Not$4109 [0] }, Y=$procmux$2296_Y [12:0]
+      New ports: A={ $21\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1212 [11] $21\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1212 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5345 1'1 }, Y={ $procmux$2296_Y [12] $procmux$2296_Y [5] $procmux$2296_Y [0] }
+      New connections: { $procmux$2296_Y [11:6] $procmux$2296_Y [4:1] } = { $21\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1212 [10:5] $21\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1212 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2306:
+      Old ports: A={ $20\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1209 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4107 [2] $20\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1209 [10:5] $auto$rtlil.cc:3197:Not$4107 [1] $20\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1209 [3:0] $auto$rtlil.cc:3197:Not$4107 [0] }, Y=$procmux$2306_Y [12:0]
+      New ports: A={ $20\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1209 [11] $20\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1209 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5341 1'1 }, Y={ $procmux$2306_Y [12] $procmux$2306_Y [5] $procmux$2306_Y [0] }
+      New connections: { $procmux$2306_Y [11:6] $procmux$2306_Y [4:1] } = { $20\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1209 [10:5] $20\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1209 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2316:
+      Old ports: A={ $19\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1206 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4105 [2] $19\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1206 [10:5] $auto$rtlil.cc:3197:Not$4105 [1] $19\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1206 [3:0] $auto$rtlil.cc:3197:Not$4105 [0] }, Y=$procmux$2316_Y [12:0]
+      New ports: A={ $19\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1206 [11] $19\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1206 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5337 1'1 }, Y={ $procmux$2316_Y [12] $procmux$2316_Y [5] $procmux$2316_Y [0] }
+      New connections: { $procmux$2316_Y [11:6] $procmux$2316_Y [4:1] } = { $19\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1206 [10:5] $19\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1206 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2326:
+      Old ports: A={ $18\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1203 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4103 [2] $18\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1203 [10:5] $auto$rtlil.cc:3197:Not$4103 [1] $18\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1203 [3:0] $auto$rtlil.cc:3197:Not$4103 [0] }, Y=$procmux$2326_Y [12:0]
+      New ports: A={ $18\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1203 [11] $18\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1203 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5333 1'1 }, Y={ $procmux$2326_Y [12] $procmux$2326_Y [5] $procmux$2326_Y [0] }
+      New connections: { $procmux$2326_Y [11:6] $procmux$2326_Y [4:1] } = { $18\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1203 [10:5] $18\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1203 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2336:
+      Old ports: A={ $17\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1200 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4101 [2] $17\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1200 [10:5] $auto$rtlil.cc:3197:Not$4101 [1] $17\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1200 [3:0] $auto$rtlil.cc:3197:Not$4101 [0] }, Y=$procmux$2336_Y [12:0]
+      New ports: A={ $17\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1200 [11] $17\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1200 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5329 1'1 }, Y={ $procmux$2336_Y [12] $procmux$2336_Y [5] $procmux$2336_Y [0] }
+      New connections: { $procmux$2336_Y [11:6] $procmux$2336_Y [4:1] } = { $17\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1200 [10:5] $17\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1200 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2346:
+      Old ports: A={ $16\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1197 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4099 [2] $16\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1197 [10:5] $auto$rtlil.cc:3197:Not$4099 [1] $16\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1197 [3:0] $auto$rtlil.cc:3197:Not$4099 [0] }, Y=$procmux$2346_Y [12:0]
+      New ports: A={ $16\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1197 [11] $16\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1197 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5325 1'1 }, Y={ $procmux$2346_Y [12] $procmux$2346_Y [5] $procmux$2346_Y [0] }
+      New connections: { $procmux$2346_Y [11:6] $procmux$2346_Y [4:1] } = { $16\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1197 [10:5] $16\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1197 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2356:
+      Old ports: A={ $15\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1194 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4097 [2] $15\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1194 [10:5] $auto$rtlil.cc:3197:Not$4097 [1] $15\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1194 [3:0] $auto$rtlil.cc:3197:Not$4097 [0] }, Y=$procmux$2356_Y [12:0]
+      New ports: A={ $15\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1194 [11] $15\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1194 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5321 1'1 }, Y={ $procmux$2356_Y [12] $procmux$2356_Y [5] $procmux$2356_Y [0] }
+      New connections: { $procmux$2356_Y [11:6] $procmux$2356_Y [4:1] } = { $15\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1194 [10:5] $15\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1194 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2366:
+      Old ports: A={ $14\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1191 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4095 [2] $14\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1191 [10:5] $auto$rtlil.cc:3197:Not$4095 [1] $14\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1191 [3:0] $auto$rtlil.cc:3197:Not$4095 [0] }, Y=$procmux$2366_Y [12:0]
+      New ports: A={ $14\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1191 [11] $14\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1191 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5317 1'1 }, Y={ $procmux$2366_Y [12] $procmux$2366_Y [5] $procmux$2366_Y [0] }
+      New connections: { $procmux$2366_Y [11:6] $procmux$2366_Y [4:1] } = { $14\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1191 [10:5] $14\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1191 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2376:
+      Old ports: A={ $13\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1188 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4093 [2] $13\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1188 [10:5] $auto$rtlil.cc:3197:Not$4093 [1] $13\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1188 [3:0] $auto$rtlil.cc:3197:Not$4093 [0] }, Y=$procmux$2376_Y [12:0]
+      New ports: A={ $13\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1188 [11] $13\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1188 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5313 1'1 }, Y={ $procmux$2376_Y [12] $procmux$2376_Y [5] $procmux$2376_Y [0] }
+      New connections: { $procmux$2376_Y [11:6] $procmux$2376_Y [4:1] } = { $13\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1188 [10:5] $13\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1188 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2386:
+      Old ports: A={ $12\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1185 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4091 [2] $12\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1185 [10:5] $auto$rtlil.cc:3197:Not$4091 [1] $12\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1185 [3:0] $auto$rtlil.cc:3197:Not$4091 [0] }, Y=$procmux$2386_Y [12:0]
+      New ports: A={ $12\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1185 [11] $12\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1185 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5309 1'1 }, Y={ $procmux$2386_Y [12] $procmux$2386_Y [5] $procmux$2386_Y [0] }
+      New connections: { $procmux$2386_Y [11:6] $procmux$2386_Y [4:1] } = { $12\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1185 [10:5] $12\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1185 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2396:
+      Old ports: A={ $11\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1182 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4089 [2] $11\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1182 [10:5] $auto$rtlil.cc:3197:Not$4089 [1] $11\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1182 [3:0] $auto$rtlil.cc:3197:Not$4089 [0] }, Y=$procmux$2396_Y [12:0]
+      New ports: A={ $11\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1182 [11] $11\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1182 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5305 1'1 }, Y={ $procmux$2396_Y [12] $procmux$2396_Y [5] $procmux$2396_Y [0] }
+      New connections: { $procmux$2396_Y [11:6] $procmux$2396_Y [4:1] } = { $11\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1182 [10:5] $11\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1182 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2406:
+      Old ports: A={ $10\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1179 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4087 [2] $10\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1179 [10:5] $auto$rtlil.cc:3197:Not$4087 [1] $10\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1179 [3:0] $auto$rtlil.cc:3197:Not$4087 [0] }, Y=$procmux$2406_Y [12:0]
+      New ports: A={ $10\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1179 [11] $10\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1179 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5301 1'1 }, Y={ $procmux$2406_Y [12] $procmux$2406_Y [5] $procmux$2406_Y [0] }
+      New connections: { $procmux$2406_Y [11:6] $procmux$2406_Y [4:1] } = { $10\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1179 [10:5] $10\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1179 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2416:
+      Old ports: A={ $9\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1176 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4085 [2] $9\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1176 [10:5] $auto$rtlil.cc:3197:Not$4085 [1] $9\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1176 [3:0] $auto$rtlil.cc:3197:Not$4085 [0] }, Y=$procmux$2416_Y [12:0]
+      New ports: A={ $9\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1176 [11] $9\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1176 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5297 1'1 }, Y={ $procmux$2416_Y [12] $procmux$2416_Y [5] $procmux$2416_Y [0] }
+      New connections: { $procmux$2416_Y [11:6] $procmux$2416_Y [4:1] } = { $9\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1176 [10:5] $9\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1176 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2426:
+      Old ports: A={ $8\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1173 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4083 [2] $8\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1173 [10:5] $auto$rtlil.cc:3197:Not$4083 [1] $8\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1173 [3:0] $auto$rtlil.cc:3197:Not$4083 [0] }, Y=$procmux$2426_Y [12:0]
+      New ports: A={ $8\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1173 [11] $8\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1173 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5293 1'1 }, Y={ $procmux$2426_Y [12] $procmux$2426_Y [5] $procmux$2426_Y [0] }
+      New connections: { $procmux$2426_Y [11:6] $procmux$2426_Y [4:1] } = { $8\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1173 [10:5] $8\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1173 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2436:
+      Old ports: A={ $7\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1170 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4081 [2] $7\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1170 [10:5] $auto$rtlil.cc:3197:Not$4081 [1] $7\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1170 [3:0] $auto$rtlil.cc:3197:Not$4081 [0] }, Y=$procmux$2436_Y [12:0]
+      New ports: A={ $7\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1170 [11] $7\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1170 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5289 1'1 }, Y={ $procmux$2436_Y [12] $procmux$2436_Y [5] $procmux$2436_Y [0] }
+      New connections: { $procmux$2436_Y [11:6] $procmux$2436_Y [4:1] } = { $7\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1170 [10:5] $7\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1170 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2446:
+      Old ports: A={ $6\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1167 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4079 [2] $6\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1167 [10:5] $auto$rtlil.cc:3197:Not$4079 [1] $6\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1167 [3:0] $auto$rtlil.cc:3197:Not$4079 [0] }, Y=$procmux$2446_Y [12:0]
+      New ports: A={ $6\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1167 [11] $6\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1167 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5285 1'1 }, Y={ $procmux$2446_Y [12] $procmux$2446_Y [5] $procmux$2446_Y [0] }
+      New connections: { $procmux$2446_Y [11:6] $procmux$2446_Y [4:1] } = { $6\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1167 [10:5] $6\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1167 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2456:
+      Old ports: A={ $5\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1164 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4077 [2] $5\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1164 [10:5] $auto$rtlil.cc:3197:Not$4077 [1] $5\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1164 [3:0] $auto$rtlil.cc:3197:Not$4077 [0] }, Y=$procmux$2456_Y [12:0]
+      New ports: A={ $5\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1164 [11] $5\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1164 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5281 1'1 }, Y={ $procmux$2456_Y [12] $procmux$2456_Y [5] $procmux$2456_Y [0] }
+      New connections: { $procmux$2456_Y [11:6] $procmux$2456_Y [4:1] } = { $5\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1164 [10:5] $5\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1164 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2466:
+      Old ports: A={ $4\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1161 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4075 [2] $4\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1161 [10:5] $auto$rtlil.cc:3197:Not$4075 [1] $4\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1161 [3:0] $auto$rtlil.cc:3197:Not$4075 [0] }, Y=$procmux$2466_Y [12:0]
+      New ports: A={ $4\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1161 [11] $4\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1161 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5277 1'1 }, Y={ $procmux$2466_Y [12] $procmux$2466_Y [5] $procmux$2466_Y [0] }
+      New connections: { $procmux$2466_Y [11:6] $procmux$2466_Y [4:1] } = { $4\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1161 [10:5] $4\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1161 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2476:
+      Old ports: A={ $3\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1158 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4073 [2] $3\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1158 [10:5] $auto$rtlil.cc:3197:Not$4073 [1] $3\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1158 [3:0] $auto$rtlil.cc:3197:Not$4073 [0] }, Y=$procmux$2476_Y [12:0]
+      New ports: A={ $3\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1158 [11] $3\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1158 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5273 1'1 }, Y={ $procmux$2476_Y [12] $procmux$2476_Y [5] $procmux$2476_Y [0] }
+      New connections: { $procmux$2476_Y [11:6] $procmux$2476_Y [4:1] } = { $3\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1158 [10:5] $3\crc16_update$func$reliable_link_tx.sv:90$764.crc[15:0]$1158 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2486:
+      Old ports: A={ $34\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1155 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4071 [2] $34\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1155 [10:5] $auto$rtlil.cc:3197:Not$4071 [1] $34\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1155 [3:0] $auto$rtlil.cc:3197:Not$4071 [0] }, Y=$procmux$2486_Y [12:0]
+      New ports: A={ $34\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1155 [11] $34\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1155 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5269 1'1 }, Y={ $procmux$2486_Y [12] $procmux$2486_Y [5] $procmux$2486_Y [0] }
+      New connections: { $procmux$2486_Y [11:6] $procmux$2486_Y [4:1] } = { $34\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1155 [10:5] $34\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1155 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2496:
+      Old ports: A={ $33\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1152 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4069 [2] $33\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1152 [10:5] $auto$rtlil.cc:3197:Not$4069 [1] $33\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1152 [3:0] $auto$rtlil.cc:3197:Not$4069 [0] }, Y=$procmux$2496_Y [12:0]
+      New ports: A={ $33\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1152 [11] $33\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1152 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5265 1'1 }, Y={ $procmux$2496_Y [12] $procmux$2496_Y [5] $procmux$2496_Y [0] }
+      New connections: { $procmux$2496_Y [11:6] $procmux$2496_Y [4:1] } = { $33\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1152 [10:5] $33\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1152 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2506:
+      Old ports: A={ $32\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1149 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4067 [2] $32\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1149 [10:5] $auto$rtlil.cc:3197:Not$4067 [1] $32\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1149 [3:0] $auto$rtlil.cc:3197:Not$4067 [0] }, Y=$procmux$2506_Y [12:0]
+      New ports: A={ $32\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1149 [11] $32\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1149 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5261 1'1 }, Y={ $procmux$2506_Y [12] $procmux$2506_Y [5] $procmux$2506_Y [0] }
+      New connections: { $procmux$2506_Y [11:6] $procmux$2506_Y [4:1] } = { $32\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1149 [10:5] $32\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1149 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2516:
+      Old ports: A={ $31\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1146 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4065 [2] $31\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1146 [10:5] $auto$rtlil.cc:3197:Not$4065 [1] $31\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1146 [3:0] $auto$rtlil.cc:3197:Not$4065 [0] }, Y=$procmux$2516_Y [12:0]
+      New ports: A={ $31\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1146 [11] $31\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1146 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5257 1'1 }, Y={ $procmux$2516_Y [12] $procmux$2516_Y [5] $procmux$2516_Y [0] }
+      New connections: { $procmux$2516_Y [11:6] $procmux$2516_Y [4:1] } = { $31\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1146 [10:5] $31\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1146 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2526:
+      Old ports: A={ $30\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1143 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4063 [2] $30\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1143 [10:5] $auto$rtlil.cc:3197:Not$4063 [1] $30\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1143 [3:0] $auto$rtlil.cc:3197:Not$4063 [0] }, Y=$procmux$2526_Y [12:0]
+      New ports: A={ $30\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1143 [11] $30\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1143 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5253 1'1 }, Y={ $procmux$2526_Y [12] $procmux$2526_Y [5] $procmux$2526_Y [0] }
+      New connections: { $procmux$2526_Y [11:6] $procmux$2526_Y [4:1] } = { $30\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1143 [10:5] $30\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1143 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2536:
+      Old ports: A={ $29\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1140 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4061 [2] $29\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1140 [10:5] $auto$rtlil.cc:3197:Not$4061 [1] $29\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1140 [3:0] $auto$rtlil.cc:3197:Not$4061 [0] }, Y=$procmux$2536_Y [12:0]
+      New ports: A={ $29\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1140 [11] $29\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1140 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5249 1'1 }, Y={ $procmux$2536_Y [12] $procmux$2536_Y [5] $procmux$2536_Y [0] }
+      New connections: { $procmux$2536_Y [11:6] $procmux$2536_Y [4:1] } = { $29\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1140 [10:5] $29\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1140 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2546:
+      Old ports: A={ $28\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1137 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4059 [2] $28\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1137 [10:5] $auto$rtlil.cc:3197:Not$4059 [1] $28\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1137 [3:0] $auto$rtlil.cc:3197:Not$4059 [0] }, Y=$procmux$2546_Y [12:0]
+      New ports: A={ $28\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1137 [11] $28\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1137 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5245 1'1 }, Y={ $procmux$2546_Y [12] $procmux$2546_Y [5] $procmux$2546_Y [0] }
+      New connections: { $procmux$2546_Y [11:6] $procmux$2546_Y [4:1] } = { $28\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1137 [10:5] $28\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1137 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2556:
+      Old ports: A={ $27\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1134 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4057 [2] $27\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1134 [10:5] $auto$rtlil.cc:3197:Not$4057 [1] $27\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1134 [3:0] $auto$rtlil.cc:3197:Not$4057 [0] }, Y=$procmux$2556_Y [12:0]
+      New ports: A={ $27\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1134 [11] $27\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1134 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5241 1'1 }, Y={ $procmux$2556_Y [12] $procmux$2556_Y [5] $procmux$2556_Y [0] }
+      New connections: { $procmux$2556_Y [11:6] $procmux$2556_Y [4:1] } = { $27\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1134 [10:5] $27\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1134 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2566:
+      Old ports: A={ $26\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1131 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4055 [2] $26\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1131 [10:5] $auto$rtlil.cc:3197:Not$4055 [1] $26\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1131 [3:0] $auto$rtlil.cc:3197:Not$4055 [0] }, Y=$procmux$2566_Y [12:0]
+      New ports: A={ $26\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1131 [11] $26\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1131 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5237 1'1 }, Y={ $procmux$2566_Y [12] $procmux$2566_Y [5] $procmux$2566_Y [0] }
+      New connections: { $procmux$2566_Y [11:6] $procmux$2566_Y [4:1] } = { $26\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1131 [10:5] $26\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1131 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2576:
+      Old ports: A={ $25\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1128 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4053 [2] $25\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1128 [10:5] $auto$rtlil.cc:3197:Not$4053 [1] $25\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1128 [3:0] $auto$rtlil.cc:3197:Not$4053 [0] }, Y=$procmux$2576_Y [12:0]
+      New ports: A={ $25\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1128 [11] $25\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1128 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5233 1'1 }, Y={ $procmux$2576_Y [12] $procmux$2576_Y [5] $procmux$2576_Y [0] }
+      New connections: { $procmux$2576_Y [11:6] $procmux$2576_Y [4:1] } = { $25\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1128 [10:5] $25\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1128 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2586:
+      Old ports: A={ $24\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1125 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4051 [2] $24\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1125 [10:5] $auto$rtlil.cc:3197:Not$4051 [1] $24\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1125 [3:0] $auto$rtlil.cc:3197:Not$4051 [0] }, Y=$procmux$2586_Y [12:0]
+      New ports: A={ $24\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1125 [11] $24\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1125 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5229 1'1 }, Y={ $procmux$2586_Y [12] $procmux$2586_Y [5] $procmux$2586_Y [0] }
+      New connections: { $procmux$2586_Y [11:6] $procmux$2586_Y [4:1] } = { $24\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1125 [10:5] $24\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1125 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2596:
+      Old ports: A={ $23\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1122 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4049 [2] $23\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1122 [10:5] $auto$rtlil.cc:3197:Not$4049 [1] $23\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1122 [3:0] $auto$rtlil.cc:3197:Not$4049 [0] }, Y=$procmux$2596_Y [12:0]
+      New ports: A={ $23\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1122 [11] $23\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1122 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5225 1'1 }, Y={ $procmux$2596_Y [12] $procmux$2596_Y [5] $procmux$2596_Y [0] }
+      New connections: { $procmux$2596_Y [11:6] $procmux$2596_Y [4:1] } = { $23\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1122 [10:5] $23\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1122 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2606:
+      Old ports: A={ $22\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1119 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4047 [2] $22\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1119 [10:5] $auto$rtlil.cc:3197:Not$4047 [1] $22\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1119 [3:0] $auto$rtlil.cc:3197:Not$4047 [0] }, Y=$procmux$2606_Y [12:0]
+      New ports: A={ $22\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1119 [11] $22\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1119 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5221 1'1 }, Y={ $procmux$2606_Y [12] $procmux$2606_Y [5] $procmux$2606_Y [0] }
+      New connections: { $procmux$2606_Y [11:6] $procmux$2606_Y [4:1] } = { $22\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1119 [10:5] $22\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1119 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2616:
+      Old ports: A={ $21\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1116 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4045 [2] $21\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1116 [10:5] $auto$rtlil.cc:3197:Not$4045 [1] $21\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1116 [3:0] $auto$rtlil.cc:3197:Not$4045 [0] }, Y=$procmux$2616_Y [12:0]
+      New ports: A={ $21\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1116 [11] $21\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1116 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5217 1'1 }, Y={ $procmux$2616_Y [12] $procmux$2616_Y [5] $procmux$2616_Y [0] }
+      New connections: { $procmux$2616_Y [11:6] $procmux$2616_Y [4:1] } = { $21\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1116 [10:5] $21\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1116 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2626:
+      Old ports: A={ $20\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1113 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4043 [2] $20\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1113 [10:5] $auto$rtlil.cc:3197:Not$4043 [1] $20\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1113 [3:0] $auto$rtlil.cc:3197:Not$4043 [0] }, Y=$procmux$2626_Y [12:0]
+      New ports: A={ $20\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1113 [11] $20\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1113 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5213 1'1 }, Y={ $procmux$2626_Y [12] $procmux$2626_Y [5] $procmux$2626_Y [0] }
+      New connections: { $procmux$2626_Y [11:6] $procmux$2626_Y [4:1] } = { $20\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1113 [10:5] $20\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1113 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2636:
+      Old ports: A={ $19\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1110 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4041 [2] $19\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1110 [10:5] $auto$rtlil.cc:3197:Not$4041 [1] $19\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1110 [3:0] $auto$rtlil.cc:3197:Not$4041 [0] }, Y=$procmux$2636_Y [12:0]
+      New ports: A={ $19\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1110 [11] $19\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1110 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5209 1'1 }, Y={ $procmux$2636_Y [12] $procmux$2636_Y [5] $procmux$2636_Y [0] }
+      New connections: { $procmux$2636_Y [11:6] $procmux$2636_Y [4:1] } = { $19\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1110 [10:5] $19\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1110 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2646:
+      Old ports: A={ $18\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1107 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4039 [2] $18\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1107 [10:5] $auto$rtlil.cc:3197:Not$4039 [1] $18\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1107 [3:0] $auto$rtlil.cc:3197:Not$4039 [0] }, Y=$procmux$2646_Y [12:0]
+      New ports: A={ $18\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1107 [11] $18\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1107 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5205 1'1 }, Y={ $procmux$2646_Y [12] $procmux$2646_Y [5] $procmux$2646_Y [0] }
+      New connections: { $procmux$2646_Y [11:6] $procmux$2646_Y [4:1] } = { $18\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1107 [10:5] $18\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1107 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2656:
+      Old ports: A={ $17\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1104 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4037 [2] $17\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1104 [10:5] $auto$rtlil.cc:3197:Not$4037 [1] $17\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1104 [3:0] $auto$rtlil.cc:3197:Not$4037 [0] }, Y=$procmux$2656_Y [12:0]
+      New ports: A={ $17\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1104 [11] $17\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1104 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5201 1'1 }, Y={ $procmux$2656_Y [12] $procmux$2656_Y [5] $procmux$2656_Y [0] }
+      New connections: { $procmux$2656_Y [11:6] $procmux$2656_Y [4:1] } = { $17\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1104 [10:5] $17\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1104 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2666:
+      Old ports: A={ $16\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1101 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4035 [2] $16\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1101 [10:5] $auto$rtlil.cc:3197:Not$4035 [1] $16\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1101 [3:0] $auto$rtlil.cc:3197:Not$4035 [0] }, Y=$procmux$2666_Y [12:0]
+      New ports: A={ $16\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1101 [11] $16\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1101 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5197 1'1 }, Y={ $procmux$2666_Y [12] $procmux$2666_Y [5] $procmux$2666_Y [0] }
+      New connections: { $procmux$2666_Y [11:6] $procmux$2666_Y [4:1] } = { $16\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1101 [10:5] $16\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1101 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2676:
+      Old ports: A={ $15\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1098 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4033 [2] $15\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1098 [10:5] $auto$rtlil.cc:3197:Not$4033 [1] $15\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1098 [3:0] $auto$rtlil.cc:3197:Not$4033 [0] }, Y=$procmux$2676_Y [12:0]
+      New ports: A={ $15\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1098 [11] $15\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1098 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5193 1'1 }, Y={ $procmux$2676_Y [12] $procmux$2676_Y [5] $procmux$2676_Y [0] }
+      New connections: { $procmux$2676_Y [11:6] $procmux$2676_Y [4:1] } = { $15\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1098 [10:5] $15\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1098 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2686:
+      Old ports: A={ $14\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1095 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4031 [2] $14\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1095 [10:5] $auto$rtlil.cc:3197:Not$4031 [1] $14\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1095 [3:0] $auto$rtlil.cc:3197:Not$4031 [0] }, Y=$procmux$2686_Y [12:0]
+      New ports: A={ $14\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1095 [11] $14\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1095 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5189 1'1 }, Y={ $procmux$2686_Y [12] $procmux$2686_Y [5] $procmux$2686_Y [0] }
+      New connections: { $procmux$2686_Y [11:6] $procmux$2686_Y [4:1] } = { $14\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1095 [10:5] $14\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1095 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2696:
+      Old ports: A={ $13\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1092 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4029 [2] $13\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1092 [10:5] $auto$rtlil.cc:3197:Not$4029 [1] $13\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1092 [3:0] $auto$rtlil.cc:3197:Not$4029 [0] }, Y=$procmux$2696_Y [12:0]
+      New ports: A={ $13\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1092 [11] $13\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1092 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5185 1'1 }, Y={ $procmux$2696_Y [12] $procmux$2696_Y [5] $procmux$2696_Y [0] }
+      New connections: { $procmux$2696_Y [11:6] $procmux$2696_Y [4:1] } = { $13\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1092 [10:5] $13\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1092 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2706:
+      Old ports: A={ $12\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1089 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4027 [2] $12\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1089 [10:5] $auto$rtlil.cc:3197:Not$4027 [1] $12\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1089 [3:0] $auto$rtlil.cc:3197:Not$4027 [0] }, Y=$procmux$2706_Y [12:0]
+      New ports: A={ $12\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1089 [11] $12\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1089 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5181 1'1 }, Y={ $procmux$2706_Y [12] $procmux$2706_Y [5] $procmux$2706_Y [0] }
+      New connections: { $procmux$2706_Y [11:6] $procmux$2706_Y [4:1] } = { $12\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1089 [10:5] $12\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1089 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2716:
+      Old ports: A={ $11\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1086 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4025 [2] $11\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1086 [10:5] $auto$rtlil.cc:3197:Not$4025 [1] $11\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1086 [3:0] $auto$rtlil.cc:3197:Not$4025 [0] }, Y=$procmux$2716_Y [12:0]
+      New ports: A={ $11\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1086 [11] $11\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1086 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5177 1'1 }, Y={ $procmux$2716_Y [12] $procmux$2716_Y [5] $procmux$2716_Y [0] }
+      New connections: { $procmux$2716_Y [11:6] $procmux$2716_Y [4:1] } = { $11\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1086 [10:5] $11\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1086 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2726:
+      Old ports: A={ $10\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1083 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4023 [2] $10\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1083 [10:5] $auto$rtlil.cc:3197:Not$4023 [1] $10\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1083 [3:0] $auto$rtlil.cc:3197:Not$4023 [0] }, Y=$procmux$2726_Y [12:0]
+      New ports: A={ $10\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1083 [11] $10\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1083 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5173 1'1 }, Y={ $procmux$2726_Y [12] $procmux$2726_Y [5] $procmux$2726_Y [0] }
+      New connections: { $procmux$2726_Y [11:6] $procmux$2726_Y [4:1] } = { $10\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1083 [10:5] $10\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1083 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2736:
+      Old ports: A={ $9\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1080 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4021 [2] $9\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1080 [10:5] $auto$rtlil.cc:3197:Not$4021 [1] $9\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1080 [3:0] $auto$rtlil.cc:3197:Not$4021 [0] }, Y=$procmux$2736_Y [12:0]
+      New ports: A={ $9\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1080 [11] $9\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1080 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5169 1'1 }, Y={ $procmux$2736_Y [12] $procmux$2736_Y [5] $procmux$2736_Y [0] }
+      New connections: { $procmux$2736_Y [11:6] $procmux$2736_Y [4:1] } = { $9\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1080 [10:5] $9\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1080 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2746:
+      Old ports: A={ $8\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1077 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4019 [2] $8\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1077 [10:5] $auto$rtlil.cc:3197:Not$4019 [1] $8\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1077 [3:0] $auto$rtlil.cc:3197:Not$4019 [0] }, Y=$procmux$2746_Y [12:0]
+      New ports: A={ $8\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1077 [11] $8\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1077 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5165 1'1 }, Y={ $procmux$2746_Y [12] $procmux$2746_Y [5] $procmux$2746_Y [0] }
+      New connections: { $procmux$2746_Y [11:6] $procmux$2746_Y [4:1] } = { $8\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1077 [10:5] $8\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1077 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2756:
+      Old ports: A={ $7\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1074 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4017 [2] $7\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1074 [10:5] $auto$rtlil.cc:3197:Not$4017 [1] $7\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1074 [3:0] $auto$rtlil.cc:3197:Not$4017 [0] }, Y=$procmux$2756_Y [12:0]
+      New ports: A={ $7\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1074 [11] $7\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1074 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5161 1'1 }, Y={ $procmux$2756_Y [12] $procmux$2756_Y [5] $procmux$2756_Y [0] }
+      New connections: { $procmux$2756_Y [11:6] $procmux$2756_Y [4:1] } = { $7\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1074 [10:5] $7\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1074 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2766:
+      Old ports: A={ $6\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1071 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4015 [2] $6\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1071 [10:5] $auto$rtlil.cc:3197:Not$4015 [1] $6\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1071 [3:0] $auto$rtlil.cc:3197:Not$4015 [0] }, Y=$procmux$2766_Y [12:0]
+      New ports: A={ $6\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1071 [11] $6\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1071 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5157 1'1 }, Y={ $procmux$2766_Y [12] $procmux$2766_Y [5] $procmux$2766_Y [0] }
+      New connections: { $procmux$2766_Y [11:6] $procmux$2766_Y [4:1] } = { $6\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1071 [10:5] $6\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1071 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2776:
+      Old ports: A={ $5\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1068 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4013 [2] $5\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1068 [10:5] $auto$rtlil.cc:3197:Not$4013 [1] $5\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1068 [3:0] $auto$rtlil.cc:3197:Not$4013 [0] }, Y=$procmux$2776_Y [12:0]
+      New ports: A={ $5\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1068 [11] $5\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1068 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5153 1'1 }, Y={ $procmux$2776_Y [12] $procmux$2776_Y [5] $procmux$2776_Y [0] }
+      New connections: { $procmux$2776_Y [11:6] $procmux$2776_Y [4:1] } = { $5\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1068 [10:5] $5\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1068 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2786:
+      Old ports: A={ $4\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1065 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4011 [2] $4\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1065 [10:5] $auto$rtlil.cc:3197:Not$4011 [1] $4\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1065 [3:0] $auto$rtlil.cc:3197:Not$4011 [0] }, Y=$procmux$2786_Y [12:0]
+      New ports: A={ $4\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1065 [11] $4\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1065 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5149 1'1 }, Y={ $procmux$2786_Y [12] $procmux$2786_Y [5] $procmux$2786_Y [0] }
+      New connections: { $procmux$2786_Y [11:6] $procmux$2786_Y [4:1] } = { $4\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1065 [10:5] $4\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1065 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2796:
+      Old ports: A={ $3\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1062 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4009 [2] $3\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1062 [10:5] $auto$rtlil.cc:3197:Not$4009 [1] $3\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1062 [3:0] $auto$rtlil.cc:3197:Not$4009 [0] }, Y=$procmux$2796_Y [12:0]
+      New ports: A={ $3\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1062 [11] $3\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1062 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5145 1'1 }, Y={ $procmux$2796_Y [12] $procmux$2796_Y [5] $procmux$2796_Y [0] }
+      New connections: { $procmux$2796_Y [11:6] $procmux$2796_Y [4:1] } = { $3\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1062 [10:5] $3\crc16_update$func$reliable_link_tx.sv:89$763.crc[15:0]$1062 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2806:
+      Old ports: A={ $34\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1059 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4007 [2] $34\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1059 [10:5] $auto$rtlil.cc:3197:Not$4007 [1] $34\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1059 [3:0] $auto$rtlil.cc:3197:Not$4007 [0] }, Y=$procmux$2806_Y [12:0]
+      New ports: A={ $34\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1059 [11] $34\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1059 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5141 1'1 }, Y={ $procmux$2806_Y [12] $procmux$2806_Y [5] $procmux$2806_Y [0] }
+      New connections: { $procmux$2806_Y [11:6] $procmux$2806_Y [4:1] } = { $34\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1059 [10:5] $34\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1059 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2816:
+      Old ports: A={ $33\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1056 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4005 [2] $33\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1056 [10:5] $auto$rtlil.cc:3197:Not$4005 [1] $33\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1056 [3:0] $auto$rtlil.cc:3197:Not$4005 [0] }, Y=$procmux$2816_Y [12:0]
+      New ports: A={ $33\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1056 [11] $33\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1056 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5137 1'1 }, Y={ $procmux$2816_Y [12] $procmux$2816_Y [5] $procmux$2816_Y [0] }
+      New connections: { $procmux$2816_Y [11:6] $procmux$2816_Y [4:1] } = { $33\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1056 [10:5] $33\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1056 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2826:
+      Old ports: A={ $32\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1053 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4003 [2] $32\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1053 [10:5] $auto$rtlil.cc:3197:Not$4003 [1] $32\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1053 [3:0] $auto$rtlil.cc:3197:Not$4003 [0] }, Y=$procmux$2826_Y [12:0]
+      New ports: A={ $32\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1053 [11] $32\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1053 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5133 1'1 }, Y={ $procmux$2826_Y [12] $procmux$2826_Y [5] $procmux$2826_Y [0] }
+      New connections: { $procmux$2826_Y [11:6] $procmux$2826_Y [4:1] } = { $32\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1053 [10:5] $32\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1053 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2836:
+      Old ports: A={ $31\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1050 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$4001 [2] $31\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1050 [10:5] $auto$rtlil.cc:3197:Not$4001 [1] $31\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1050 [3:0] $auto$rtlil.cc:3197:Not$4001 [0] }, Y=$procmux$2836_Y [12:0]
+      New ports: A={ $31\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1050 [11] $31\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1050 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5129 1'1 }, Y={ $procmux$2836_Y [12] $procmux$2836_Y [5] $procmux$2836_Y [0] }
+      New connections: { $procmux$2836_Y [11:6] $procmux$2836_Y [4:1] } = { $31\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1050 [10:5] $31\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1050 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2846:
+      Old ports: A={ $30\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1047 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3999 [2] $30\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1047 [10:5] $auto$rtlil.cc:3197:Not$3999 [1] $30\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1047 [3:0] $auto$rtlil.cc:3197:Not$3999 [0] }, Y=$procmux$2846_Y [12:0]
+      New ports: A={ $30\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1047 [11] $30\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1047 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5125 1'1 }, Y={ $procmux$2846_Y [12] $procmux$2846_Y [5] $procmux$2846_Y [0] }
+      New connections: { $procmux$2846_Y [11:6] $procmux$2846_Y [4:1] } = { $30\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1047 [10:5] $30\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1047 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2856:
+      Old ports: A={ $29\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1044 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3997 [2] $29\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1044 [10:5] $auto$rtlil.cc:3197:Not$3997 [1] $29\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1044 [3:0] $auto$rtlil.cc:3197:Not$3997 [0] }, Y=$procmux$2856_Y [12:0]
+      New ports: A={ $29\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1044 [11] $29\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1044 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5121 1'1 }, Y={ $procmux$2856_Y [12] $procmux$2856_Y [5] $procmux$2856_Y [0] }
+      New connections: { $procmux$2856_Y [11:6] $procmux$2856_Y [4:1] } = { $29\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1044 [10:5] $29\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1044 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2866:
+      Old ports: A={ $28\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1041 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3995 [2] $28\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1041 [10:5] $auto$rtlil.cc:3197:Not$3995 [1] $28\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1041 [3:0] $auto$rtlil.cc:3197:Not$3995 [0] }, Y=$procmux$2866_Y [12:0]
+      New ports: A={ $28\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1041 [11] $28\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1041 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5117 1'1 }, Y={ $procmux$2866_Y [12] $procmux$2866_Y [5] $procmux$2866_Y [0] }
+      New connections: { $procmux$2866_Y [11:6] $procmux$2866_Y [4:1] } = { $28\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1041 [10:5] $28\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1041 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2876:
+      Old ports: A={ $27\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1038 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3993 [2] $27\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1038 [10:5] $auto$rtlil.cc:3197:Not$3993 [1] $27\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1038 [3:0] $auto$rtlil.cc:3197:Not$3993 [0] }, Y=$procmux$2876_Y [12:0]
+      New ports: A={ $27\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1038 [11] $27\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1038 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5113 1'1 }, Y={ $procmux$2876_Y [12] $procmux$2876_Y [5] $procmux$2876_Y [0] }
+      New connections: { $procmux$2876_Y [11:6] $procmux$2876_Y [4:1] } = { $27\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1038 [10:5] $27\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1038 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2886:
+      Old ports: A={ $26\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1035 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3991 [2] $26\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1035 [10:5] $auto$rtlil.cc:3197:Not$3991 [1] $26\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1035 [3:0] $auto$rtlil.cc:3197:Not$3991 [0] }, Y=$procmux$2886_Y [12:0]
+      New ports: A={ $26\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1035 [11] $26\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1035 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5109 1'1 }, Y={ $procmux$2886_Y [12] $procmux$2886_Y [5] $procmux$2886_Y [0] }
+      New connections: { $procmux$2886_Y [11:6] $procmux$2886_Y [4:1] } = { $26\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1035 [10:5] $26\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1035 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2896:
+      Old ports: A={ $25\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1032 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3989 [2] $25\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1032 [10:5] $auto$rtlil.cc:3197:Not$3989 [1] $25\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1032 [3:0] $auto$rtlil.cc:3197:Not$3989 [0] }, Y=$procmux$2896_Y [12:0]
+      New ports: A={ $25\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1032 [11] $25\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1032 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5105 1'1 }, Y={ $procmux$2896_Y [12] $procmux$2896_Y [5] $procmux$2896_Y [0] }
+      New connections: { $procmux$2896_Y [11:6] $procmux$2896_Y [4:1] } = { $25\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1032 [10:5] $25\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1032 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2906:
+      Old ports: A={ $24\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1029 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3987 [2] $24\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1029 [10:5] $auto$rtlil.cc:3197:Not$3987 [1] $24\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1029 [3:0] $auto$rtlil.cc:3197:Not$3987 [0] }, Y=$procmux$2906_Y [12:0]
+      New ports: A={ $24\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1029 [11] $24\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1029 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5101 1'1 }, Y={ $procmux$2906_Y [12] $procmux$2906_Y [5] $procmux$2906_Y [0] }
+      New connections: { $procmux$2906_Y [11:6] $procmux$2906_Y [4:1] } = { $24\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1029 [10:5] $24\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1029 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2916:
+      Old ports: A={ $23\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1026 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3985 [2] $23\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1026 [10:5] $auto$rtlil.cc:3197:Not$3985 [1] $23\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1026 [3:0] $auto$rtlil.cc:3197:Not$3985 [0] }, Y=$procmux$2916_Y [12:0]
+      New ports: A={ $23\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1026 [11] $23\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1026 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5097 1'1 }, Y={ $procmux$2916_Y [12] $procmux$2916_Y [5] $procmux$2916_Y [0] }
+      New connections: { $procmux$2916_Y [11:6] $procmux$2916_Y [4:1] } = { $23\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1026 [10:5] $23\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1026 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2926:
+      Old ports: A={ $22\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1023 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3983 [2] $22\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1023 [10:5] $auto$rtlil.cc:3197:Not$3983 [1] $22\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1023 [3:0] $auto$rtlil.cc:3197:Not$3983 [0] }, Y=$procmux$2926_Y [12:0]
+      New ports: A={ $22\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1023 [11] $22\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1023 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5093 1'1 }, Y={ $procmux$2926_Y [12] $procmux$2926_Y [5] $procmux$2926_Y [0] }
+      New connections: { $procmux$2926_Y [11:6] $procmux$2926_Y [4:1] } = { $22\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1023 [10:5] $22\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1023 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2936:
+      Old ports: A={ $21\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1020 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3981 [2] $21\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1020 [10:5] $auto$rtlil.cc:3197:Not$3981 [1] $21\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1020 [3:0] $auto$rtlil.cc:3197:Not$3981 [0] }, Y=$procmux$2936_Y [12:0]
+      New ports: A={ $21\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1020 [11] $21\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1020 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5089 1'1 }, Y={ $procmux$2936_Y [12] $procmux$2936_Y [5] $procmux$2936_Y [0] }
+      New connections: { $procmux$2936_Y [11:6] $procmux$2936_Y [4:1] } = { $21\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1020 [10:5] $21\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1020 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2946:
+      Old ports: A={ $20\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1017 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3979 [2] $20\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1017 [10:5] $auto$rtlil.cc:3197:Not$3979 [1] $20\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1017 [3:0] $auto$rtlil.cc:3197:Not$3979 [0] }, Y=$procmux$2946_Y [12:0]
+      New ports: A={ $20\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1017 [11] $20\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1017 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5085 1'1 }, Y={ $procmux$2946_Y [12] $procmux$2946_Y [5] $procmux$2946_Y [0] }
+      New connections: { $procmux$2946_Y [11:6] $procmux$2946_Y [4:1] } = { $20\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1017 [10:5] $20\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1017 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2956:
+      Old ports: A={ $19\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1014 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3977 [2] $19\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1014 [10:5] $auto$rtlil.cc:3197:Not$3977 [1] $19\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1014 [3:0] $auto$rtlil.cc:3197:Not$3977 [0] }, Y=$procmux$2956_Y [12:0]
+      New ports: A={ $19\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1014 [11] $19\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1014 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5081 1'1 }, Y={ $procmux$2956_Y [12] $procmux$2956_Y [5] $procmux$2956_Y [0] }
+      New connections: { $procmux$2956_Y [11:6] $procmux$2956_Y [4:1] } = { $19\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1014 [10:5] $19\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1014 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2966:
+      Old ports: A={ $18\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1011 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3975 [2] $18\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1011 [10:5] $auto$rtlil.cc:3197:Not$3975 [1] $18\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1011 [3:0] $auto$rtlil.cc:3197:Not$3975 [0] }, Y=$procmux$2966_Y [12:0]
+      New ports: A={ $18\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1011 [11] $18\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1011 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5077 1'1 }, Y={ $procmux$2966_Y [12] $procmux$2966_Y [5] $procmux$2966_Y [0] }
+      New connections: { $procmux$2966_Y [11:6] $procmux$2966_Y [4:1] } = { $18\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1011 [10:5] $18\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1011 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2976:
+      Old ports: A={ $17\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1008 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3973 [2] $17\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1008 [10:5] $auto$rtlil.cc:3197:Not$3973 [1] $17\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1008 [3:0] $auto$rtlil.cc:3197:Not$3973 [0] }, Y=$procmux$2976_Y [12:0]
+      New ports: A={ $17\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1008 [11] $17\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1008 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5073 1'1 }, Y={ $procmux$2976_Y [12] $procmux$2976_Y [5] $procmux$2976_Y [0] }
+      New connections: { $procmux$2976_Y [11:6] $procmux$2976_Y [4:1] } = { $17\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1008 [10:5] $17\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1008 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2986:
+      Old ports: A={ $16\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1005 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3971 [2] $16\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1005 [10:5] $auto$rtlil.cc:3197:Not$3971 [1] $16\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1005 [3:0] $auto$rtlil.cc:3197:Not$3971 [0] }, Y=$procmux$2986_Y [12:0]
+      New ports: A={ $16\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1005 [11] $16\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1005 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5069 1'1 }, Y={ $procmux$2986_Y [12] $procmux$2986_Y [5] $procmux$2986_Y [0] }
+      New connections: { $procmux$2986_Y [11:6] $procmux$2986_Y [4:1] } = { $16\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1005 [10:5] $16\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1005 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$2996:
+      Old ports: A={ $15\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1002 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3969 [2] $15\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1002 [10:5] $auto$rtlil.cc:3197:Not$3969 [1] $15\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1002 [3:0] $auto$rtlil.cc:3197:Not$3969 [0] }, Y=$procmux$2996_Y [12:0]
+      New ports: A={ $15\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1002 [11] $15\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1002 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5065 1'1 }, Y={ $procmux$2996_Y [12] $procmux$2996_Y [5] $procmux$2996_Y [0] }
+      New connections: { $procmux$2996_Y [11:6] $procmux$2996_Y [4:1] } = { $15\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1002 [10:5] $15\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$1002 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3006:
+      Old ports: A={ $14\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$999 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3967 [2] $14\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$999 [10:5] $auto$rtlil.cc:3197:Not$3967 [1] $14\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$999 [3:0] $auto$rtlil.cc:3197:Not$3967 [0] }, Y=$procmux$3006_Y [12:0]
+      New ports: A={ $14\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$999 [11] $14\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$999 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5061 1'1 }, Y={ $procmux$3006_Y [12] $procmux$3006_Y [5] $procmux$3006_Y [0] }
+      New connections: { $procmux$3006_Y [11:6] $procmux$3006_Y [4:1] } = { $14\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$999 [10:5] $14\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$999 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3016:
+      Old ports: A={ $13\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$996 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3965 [2] $13\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$996 [10:5] $auto$rtlil.cc:3197:Not$3965 [1] $13\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$996 [3:0] $auto$rtlil.cc:3197:Not$3965 [0] }, Y=$procmux$3016_Y [12:0]
+      New ports: A={ $13\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$996 [11] $13\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$996 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5057 1'1 }, Y={ $procmux$3016_Y [12] $procmux$3016_Y [5] $procmux$3016_Y [0] }
+      New connections: { $procmux$3016_Y [11:6] $procmux$3016_Y [4:1] } = { $13\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$996 [10:5] $13\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$996 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3026:
+      Old ports: A={ $12\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$993 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3963 [2] $12\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$993 [10:5] $auto$rtlil.cc:3197:Not$3963 [1] $12\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$993 [3:0] $auto$rtlil.cc:3197:Not$3963 [0] }, Y=$procmux$3026_Y [12:0]
+      New ports: A={ $12\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$993 [11] $12\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$993 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5053 1'1 }, Y={ $procmux$3026_Y [12] $procmux$3026_Y [5] $procmux$3026_Y [0] }
+      New connections: { $procmux$3026_Y [11:6] $procmux$3026_Y [4:1] } = { $12\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$993 [10:5] $12\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$993 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3036:
+      Old ports: A={ $11\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$990 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3961 [2] $11\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$990 [10:5] $auto$rtlil.cc:3197:Not$3961 [1] $11\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$990 [3:0] $auto$rtlil.cc:3197:Not$3961 [0] }, Y=$procmux$3036_Y [12:0]
+      New ports: A={ $11\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$990 [11] $11\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$990 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5049 1'1 }, Y={ $procmux$3036_Y [12] $procmux$3036_Y [5] $procmux$3036_Y [0] }
+      New connections: { $procmux$3036_Y [11:6] $procmux$3036_Y [4:1] } = { $11\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$990 [10:5] $11\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$990 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3046:
+      Old ports: A={ $10\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$987 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3959 [2] $10\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$987 [10:5] $auto$rtlil.cc:3197:Not$3959 [1] $10\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$987 [3:0] $auto$rtlil.cc:3197:Not$3959 [0] }, Y=$procmux$3046_Y [12:0]
+      New ports: A={ $10\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$987 [11] $10\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$987 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5045 1'1 }, Y={ $procmux$3046_Y [12] $procmux$3046_Y [5] $procmux$3046_Y [0] }
+      New connections: { $procmux$3046_Y [11:6] $procmux$3046_Y [4:1] } = { $10\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$987 [10:5] $10\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$987 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3056:
+      Old ports: A={ $9\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$984 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3957 [2] $9\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$984 [10:5] $auto$rtlil.cc:3197:Not$3957 [1] $9\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$984 [3:0] $auto$rtlil.cc:3197:Not$3957 [0] }, Y=$procmux$3056_Y [12:0]
+      New ports: A={ $9\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$984 [11] $9\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$984 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5041 1'1 }, Y={ $procmux$3056_Y [12] $procmux$3056_Y [5] $procmux$3056_Y [0] }
+      New connections: { $procmux$3056_Y [11:6] $procmux$3056_Y [4:1] } = { $9\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$984 [10:5] $9\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$984 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3066:
+      Old ports: A={ $8\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$981 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3955 [2] $8\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$981 [10:5] $auto$rtlil.cc:3197:Not$3955 [1] $8\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$981 [3:0] $auto$rtlil.cc:3197:Not$3955 [0] }, Y=$procmux$3066_Y [12:0]
+      New ports: A={ $8\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$981 [11] $8\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$981 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5037 1'1 }, Y={ $procmux$3066_Y [12] $procmux$3066_Y [5] $procmux$3066_Y [0] }
+      New connections: { $procmux$3066_Y [11:6] $procmux$3066_Y [4:1] } = { $8\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$981 [10:5] $8\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$981 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3076:
+      Old ports: A={ $7\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$978 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3953 [2] $7\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$978 [10:5] $auto$rtlil.cc:3197:Not$3953 [1] $7\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$978 [3:0] $auto$rtlil.cc:3197:Not$3953 [0] }, Y=$procmux$3076_Y [12:0]
+      New ports: A={ $7\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$978 [11] $7\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$978 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5033 1'1 }, Y={ $procmux$3076_Y [12] $procmux$3076_Y [5] $procmux$3076_Y [0] }
+      New connections: { $procmux$3076_Y [11:6] $procmux$3076_Y [4:1] } = { $7\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$978 [10:5] $7\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$978 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3086:
+      Old ports: A={ $6\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$975 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3951 [2] $6\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$975 [10:5] $auto$rtlil.cc:3197:Not$3951 [1] $6\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$975 [3:0] $auto$rtlil.cc:3197:Not$3951 [0] }, Y=$procmux$3086_Y [12:0]
+      New ports: A={ $6\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$975 [11] $6\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$975 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5029 1'1 }, Y={ $procmux$3086_Y [12] $procmux$3086_Y [5] $procmux$3086_Y [0] }
+      New connections: { $procmux$3086_Y [11:6] $procmux$3086_Y [4:1] } = { $6\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$975 [10:5] $6\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$975 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3096:
+      Old ports: A={ $5\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$972 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3949 [2] $5\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$972 [10:5] $auto$rtlil.cc:3197:Not$3949 [1] $5\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$972 [3:0] $auto$rtlil.cc:3197:Not$3949 [0] }, Y=$procmux$3096_Y [12:0]
+      New ports: A={ $5\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$972 [11] $5\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$972 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5025 1'1 }, Y={ $procmux$3096_Y [12] $procmux$3096_Y [5] $procmux$3096_Y [0] }
+      New connections: { $procmux$3096_Y [11:6] $procmux$3096_Y [4:1] } = { $5\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$972 [10:5] $5\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$972 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3106:
+      Old ports: A={ $4\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$969 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3947 [2] $4\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$969 [10:5] $auto$rtlil.cc:3197:Not$3947 [1] $4\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$969 [3:0] $auto$rtlil.cc:3197:Not$3947 [0] }, Y=$procmux$3106_Y [12:0]
+      New ports: A={ $4\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$969 [11] $4\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$969 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5021 1'1 }, Y={ $procmux$3106_Y [12] $procmux$3106_Y [5] $procmux$3106_Y [0] }
+      New connections: { $procmux$3106_Y [11:6] $procmux$3106_Y [4:1] } = { $4\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$969 [10:5] $4\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$969 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3116:
+      Old ports: A={ $3\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$966 [11:0] 1'0 }, B={ $auto$rtlil.cc:3197:Not$3945 [2] $3\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$966 [10:5] $auto$rtlil.cc:3197:Not$3945 [1] $3\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$966 [3:0] $auto$rtlil.cc:3197:Not$3945 [0] }, Y=$procmux$3116_Y [12:0]
+      New ports: A={ $3\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$966 [11] $3\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$966 [4] 1'0 }, B={ $auto$opt_expr.cc:232:group_cell_inputs$5017 1'1 }, Y={ $procmux$3116_Y [12] $procmux$3116_Y [5] $procmux$3116_Y [0] }
+      New connections: { $procmux$3116_Y [11:6] $procmux$3116_Y [4:1] } = { $3\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$966 [10:5] $3\crc16_update$func$reliable_link_tx.sv:88$762.crc[15:0]$966 [3:0] }
+    Consolidated identical input bits for $mux cell $procmux$3126:
+      Old ports: A=13'0111111011111, B=13'1111111111110, Y=$auto$wreduce.cc:514:run$4264 [12:0]
+      New ports: A=2'01, B=2'10, Y={ $auto$wreduce.cc:514:run$4264 [5] $auto$wreduce.cc:514:run$4264 [0] }
+      New connections: { $auto$wreduce.cc:514:run$4264 [12:6] $auto$wreduce.cc:514:run$4264 [4:1] } = { $auto$wreduce.cc:514:run$4264 [5] 10'1111111111 }
+    Consolidated identical input bits for $mux cell $procmux$3137:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960
+      New ports: A=1'0, B=1'1, Y=$3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0]
+      New connections: $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [31:1] = { $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] $3$memwr$\payload$reliable_link_tx.sv:140$782_EN[31:0]$960 [0] }
+  Optimizing cells in module \reliable_link_tx.
+Performed a total of 161 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reliable_link_tx'.
+Computing hashes of 1261 cells of `\reliable_link_tx'.
+Finding duplicate cells in `\reliable_link_tx'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_SHARE pass.
+
+6.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reliable_link_tx..
+Removed 1138 unused cells and 1463 unused wires.
+<suppressed ~1472 debug messages>
+
+6.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reliable_link_tx.
+
+6.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reliable_link_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+6.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reliable_link_tx.
+Performed a total of 0 changes.
+
+6.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reliable_link_tx'.
+Computing hashes of 123 cells of `\reliable_link_tx'.
+Finding duplicate cells in `\reliable_link_tx'.
+Removed a total of 0 cells.
+
+6.14. Executing OPT_SHARE pass.
+
+6.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reliable_link_tx..
+
+6.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reliable_link_tx.
+
+6.18. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing TECHMAP pass (map to technology primitives).
+
+7.1. Executing Verilog-2005 frontend: /opt/homebrew/Cellar/yosys/0.71/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/Cellar/yosys/0.71/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_or.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $ne.
+Running "alumacc" on wrapper $extern:wrap:$le:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=2:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$le:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=2:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$le:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=2:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $ff.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$eae5c6d909a05153739c7821f34da2cbc0422532\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1884 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reliable_link_tx.
+<suppressed ~1780 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reliable_link_tx'.
+Computing hashes of 2313 cells of `\reliable_link_tx'.
+Finding duplicate cells in `\reliable_link_tx'.
+Computing hashes of 2242 cells of `\reliable_link_tx'.
+Finding duplicate cells in `\reliable_link_tx'.
+Computing hashes of 2219 cells of `\reliable_link_tx'.
+Finding duplicate cells in `\reliable_link_tx'.
+Computing hashes of 2210 cells of `\reliable_link_tx'.
+Finding duplicate cells in `\reliable_link_tx'.
+Computing hashes of 2207 cells of `\reliable_link_tx'.
+Finding duplicate cells in `\reliable_link_tx'.
+<suppressed ~318 debug messages>
+Removed a total of 106 cells.
+
+8.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reliable_link_tx..
+Removed 391 unused cells and 1054 unused wires.
+<suppressed ~393 debug messages>
+
+8.5. Finished fast OPT passes.
+
+9. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+10. Executing FORMALFF pass.
+
+11. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+12. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+13. Executing AIGMAP pass (map logic to AIG).
+Module reliable_link_tx: replaced 977 cells with 5969 new cells, skipped 839 cells.
+  replaced 3 cell types:
+     452 $_MUX_
+     290 $_OR_
+     235 $_XOR_
+  not replaced 7 cell types:
+     568 $_AND_
+      11 $_FF_
+     230 $_NOT_
+      19 $anyinit
+       7 $assert
+       3 $assume
+       1 $initstate
+
+14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reliable_link_tx..
+Removed 0 unused cells and 558 unused wires.
+<suppressed ~1 debug messages>
+
+15. Printing statistics.
+
+=== reliable_link_tx ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6116 wires
+     7377 wire bits
+       30 public wires
+      377 public wire bits
+        8 ports
+       46 port bits
+     6808 cells
+     2919   $_AND_
+       11   $_FF_
+     3848   $_NOT_
+       19   $anyinit
+        7   $assert
+        3   $assume
+        1   $initstate
+
+16. Executing AIGER backend.
+
+End of script. Logfile hash: 2f78e3797c, time: 0.41s, user: 0.45s, system: 0.02s, MEM: 35.59 MB peak
+Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+Time spent: 22% 12x opt_expr (0 sec), 19% 8x opt_clean (0 sec), ...

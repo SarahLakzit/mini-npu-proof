@@ -1,0 +1,9 @@
+# running in tx_core/src/
+read_verilog -formal -sv reliable_link_tx.sv
+chparam -set TIMEOUT_CYCLES 4 reliable_link_tx
+prep -top reliable_link_tx
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

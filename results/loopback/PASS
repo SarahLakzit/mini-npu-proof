@@ -1,0 +1,4 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:28:48 (1728)
+Elapsed process time [H:MM:SS (secs)]: 0:28:31 (1711)
+engine_0 (abc bmc3) returned PASS
+engine_0 did not produce any traces

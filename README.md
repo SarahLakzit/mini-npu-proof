@@ -1,5 +1,10 @@
 # Project 5 — mini-npu-proof
 
+## 🎬 Demo Video
+
+▶ **Watch the 1-minute video intro (Chinese narration):** [YouTube — Mathematical proof caught a bug simulation could never find | Formal verification open-source project](https://youtu.be/ci5TnCf7qtU)
+
+
 **Mathematical proof that the Mini-NPU chiplet link never delivers corrupt,
 duplicated, or reordered data — checked by a machine, not by testing luck.
 And yes: it caught a real bug. See below.**
